@@ -1,0 +1,18 @@
+{
+    "name": "@goengine/web",
+    "version": "0.1.0",
+    "description": "Hello GoEngine.web",
+    "license": "MIT",
+    "author": "Mr.Rui",
+    "type": "module",
+    "dependencies": {
+        "animate.css": "^4.1.1",
+        "file-saver": "^2.0.5",
+        "html2canvas": "^1.4.1",
+        "html5-qrcode": "^2.3.8",
+        "swiper": "^12.0.3"
+    },
+    "devDependencies": {
+        "@types/file-saver": "^2.0.7"
+    }
+}

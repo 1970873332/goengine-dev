@@ -1,0 +1,17 @@
+packages:
+  - package/*
+
+allowBuilds:
+  '@parcel/watcher': true
+  '@swc/core': true
+  electron: true
+  electron-winstaller: true
+  esbuild: true
+  lmdb: true
+  msgpackr-extract: true
+
+onlyBuiltDependencies:
+  - '@parcel/watcher'
+  - '@swc/core'
+  - electron-winstaller
+  - esbuild

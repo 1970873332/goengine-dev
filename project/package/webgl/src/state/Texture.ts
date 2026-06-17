@@ -1,0 +1,18 @@
+import DuplicatableComponent from "@r/core/component/fussy/Duplicatable";
+
+/**
+ * 纹理
+ */
+export default class Texture<T extends CanvasImageSource, E extends IEvent> extends DuplicatableComponent<Func.CallBack<Texture<T, E>>, E> {
+
+    constructor(public source?: T) {
+        super();
+    }
+
+}
+
+interface IEvent { }
+
+type IAny = Texture<any, any>;
+
+export { IAny as TextureAny };

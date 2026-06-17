@@ -1,0 +1,91 @@
+import CTXMap from "@r/canvas/map/CTX";
+import HitMod, { HitModNode } from "@r/canvas/mod/Hit";
+import Rect from "@r/canvas/node/shape/Rect";
+import Euler from "@r/core/object/math/transfrom/Euler";
+import Vector2 from "@r/core/object/math/vector/Vector2";
+import Vector3 from "@r/core/object/math/vector/Vector3";
+import { EventState } from "@r/core/supplement/Event";
+import Interaction from "@r/web/control/Interaction";
+
+/**
+ * 命中地图
+ */
+export default class HitMap extends CTXMap {
+
+    constructor(canvas: HTMLCanvasElement) {
+        super(canvas);
+    }
+
+    /**
+     * 交互
+     */
+    private interaction = new Interaction(this.canvas);
+    /**
+     * 命中模块
+     */
+    private hitMod = new HitMod(this.interaction);
+    /**
+     * 矩形
+     */
+    private rect = new Rect({
+        radii: 20,
+        size: Vector2.fromScalar(100),
+        scale: new Vector3(0.5, 0.5, 1),
+        rotation: Euler.fromZ(Math.PI / 4),
+        position: new Vector3(100, 100),
+        style: {
+            fillStyle: "red"
+        }
+    });
+    /**
+     * 边框
+     */
+    private border = new Rect({ style: { lineWidth: 2, strokeStyle: "white" } });
+    /**
+     * 命中事件状态
+     */
+    private hitEventState = new EventState(this.hitMod, "active", this.handleHit.bind(this));
+
+    /**
+     * 处理命中
+     */
+    private handleHit({ detail: { type, node, offset } }: CustomEvent<HitModNode>): void {
+        switch (type) {
+            case "move":
+                if (node) {
+                    this.border.setConfig({ visible: true, size: node.size, position: node.position, rotation: node.rotation, scale: node.scale });
+                }
+                else this.border.visible = false;
+                break;
+        }
+    }
+
+    protected addEvents(): void {
+        super.addEvents();
+
+        const {
+            hitEventState,
+            hitMod: {
+                moveNodes
+            }
+        } = this;
+
+        // 添加移动节点监听
+        moveNodes.add(this.rect);
+        // 激活命中事件状态
+        hitEventState.wake();
+    }
+
+    protected init(): void {
+        this.scene.add(this.rect, this.border);
+    }
+
+    public destroy(): void {
+        super.destroy();
+
+        this.hitEventState.break();
+
+        this.hitMod.destroy();
+        this.interaction.destroy();
+    }
+}
