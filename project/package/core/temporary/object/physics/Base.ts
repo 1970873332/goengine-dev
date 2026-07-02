@@ -15,12 +15,8 @@ export default abstract class BasePhysicsNode<
     public readonly body = new Value<T | undefined>(void 0);
 }
 
-interface IEvent { }
+interface IEvent {}
 
-interface IConfig { }
+interface IConfig {}
 
-export {
-    IConfig as BasePhysicsNodeConfig,
-    IEvent as BasePhysicsNodeEvent
-};
-
+export { IConfig as BasePhysicsNodeConfig, IEvent as BasePhysicsNodeEvent };

@@ -7,7 +7,7 @@ import { BrowserUtils } from "../util/Browser";
  * 网络视图管理
  */
 export default class WebViewManager extends Map<string, WebContentsView> {
-    protected declare static instance: WebViewManager;
+    declare protected static instance: WebViewManager;
     public static obtainInstance(): WebViewManager {
         return (this.instance ??= new this());
     }

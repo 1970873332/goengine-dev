@@ -2,8 +2,7 @@
  * 离屏画布对象
  */
 export default class OffscreenCanvasObject<T extends TContext> {
-
-    constructor(public readonly type: T) { }
+    constructor(public readonly type: T) {}
     /**
      * 离屏画布
      */
@@ -11,7 +10,7 @@ export default class OffscreenCanvasObject<T extends TContext> {
     /**
      * 离屏上下文
      */
-    protected declare context: IContext[T];
+    declare protected context: IContext[T];
     /**
      * 是否完成
      */
@@ -21,7 +20,9 @@ export default class OffscreenCanvasObject<T extends TContext> {
      * 获取上下文
      */
     public obtainCtx(): IContext[T] | undefined {
-        return this.context ??= this.canvas.getContext(this.type) as IContext[T];
+        return (this.context ??= this.canvas.getContext(
+            this.type,
+        ) as IContext[T]);
     }
     /**
      * 验证
@@ -31,7 +32,7 @@ export default class OffscreenCanvasObject<T extends TContext> {
     }
     /**
      * 验证尺寸
-     * @returns 
+     * @returns
      */
     public validSize(): boolean {
         return !!this.canvas.width && !!this.canvas.height;
@@ -46,7 +47,7 @@ export default class OffscreenCanvasObject<T extends TContext> {
     }
     /**
      * 应用尺寸
-     * @param param0 
+     * @param param0
      */
     public applySize({ width, height }: VectorObject.Vector2Size): void {
         if (this.context instanceof OffscreenCanvasRenderingContext2D) {
@@ -62,7 +63,7 @@ export default class OffscreenCanvasObject<T extends TContext> {
 
         Object.assign(this.canvas, {
             width: 0,
-            height: 0
+            height: 0,
         });
     }
 }
@@ -75,7 +76,7 @@ interface IContext {
     /**
      * webgl
      */
-    "webgl": Canvas.WebGLContext;
+    webgl: Canvas.WebGLContext;
 }
 
-type TContext = "2d" | "webgl"
+type TContext = "2d" | "webgl";

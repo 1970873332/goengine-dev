@@ -1,4 +1,7 @@
-import FormData, { FormDataConfig, FormDataMaping } from "@/package/react/temporary/component/From/FormData";
+import FormData, {
+    FormDataConfig,
+    FormDataMaping,
+} from "@/package/react/temporary/component/From/FormData";
 import {
     Box,
     Checkbox,
@@ -19,9 +22,11 @@ import {
     TextField,
 } from "@mui/material";
 import { PolyUtils } from "@r/core/util/Poly";
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import { cloneElement, Fragment, ReactElement, ReactNode } from "react";
-
 
 /**
  * 表单
@@ -129,10 +134,10 @@ export default class Form extends ViewComponent<IProps, IState> {
                     {list?.map((item, index) => (
                         <MenuItem key={index} children={item.value} {...item} />
                     )) ?? (
-                            <MenuItem disabled>
-                                <em>暂无数据</em>
-                            </MenuItem>
-                        )}
+                        <MenuItem disabled>
+                            <em>暂无数据</em>
+                        </MenuItem>
+                    )}
                 </Select>
                 {error && (
                     <FormHelperText>{PolyUtils.func(error)}</FormHelperText>
@@ -222,8 +227,8 @@ export default class Form extends ViewComponent<IProps, IState> {
                 (Array.isArray(item)
                     ? this.renderGroupElement(item)
                     : this.renderResultElement(
-                        this.formatData(item),
-                    )) as ReactElement,
+                          this.formatData(item),
+                      )) as ReactElement,
                 {
                     key: index,
                 },
@@ -251,7 +256,7 @@ export default class Form extends ViewComponent<IProps, IState> {
     }
 }
 
-interface IState extends ViewComponentState { }
+interface IState extends ViewComponentState {}
 
 interface IProps extends ViewComponentProps {
     /**
@@ -265,4 +270,3 @@ type TPropsData = FormData | FormDataConfig;
 type TModule = TPropsData | TPropsData[];
 
 export { TModule as FormModule, IProps as FormProps, IState as FormState };
-

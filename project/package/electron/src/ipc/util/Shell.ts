@@ -10,9 +10,9 @@ export class ShellIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [IPCShellMaping.openPath]: ShellIPC.openPath,
-            [IPCShellMaping.showFolder]: ShellIPC.showFolder,
-        };
+        [IPCShellMaping.openPath]: ShellIPC.openPath,
+        [IPCShellMaping.showFolder]: ShellIPC.showFolder,
+    };
 
     /**
      * 显示文件

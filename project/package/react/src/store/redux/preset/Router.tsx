@@ -11,7 +11,7 @@ enum EEvent {
 /**
  * 路由状态
  */
-export class RouterStore extends BaseStore<IState, IData> { }
+export class RouterStore extends BaseStore<IState, IData> {}
 
 interface IState {
     routes: RouteObject[];

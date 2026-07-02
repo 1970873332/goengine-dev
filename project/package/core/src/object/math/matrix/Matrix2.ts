@@ -63,11 +63,15 @@ export default class Matrix2 extends Matrix<TMatrix2, Matrix2> {
      * @returns
      */
     public multiply(m: Matrix2): this {
-        const a11 = this.x1, a12 = this.x2;
-        const a21 = this.y1, a22 = this.y2;
+        const a11 = this.x1,
+            a12 = this.x2;
+        const a21 = this.y1,
+            a22 = this.y2;
 
-        const b11 = m.x1, b12 = m.x2;
-        const b21 = m.y1, b22 = m.y2;
+        const b11 = m.x1,
+            b12 = m.x2;
+        const b21 = m.y1,
+            b22 = m.y2;
 
         return this.set([
             a11 * b11 + a12 * b21,

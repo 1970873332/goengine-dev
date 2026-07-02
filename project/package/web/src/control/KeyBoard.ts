@@ -202,6 +202,5 @@ export {
     IEvent as KeyBoardControlEvent,
     TKey as KeyBoardControlKey,
     IKeyEvent as KeyBoardControlKeyEvent,
-    TKeyBoardControl as KeyBoardControlMap
+    TKeyBoardControl as KeyBoardControlMap,
 };
-

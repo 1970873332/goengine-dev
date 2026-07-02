@@ -19,8 +19,8 @@ export class SessionIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [IPCSessionMaping.obtainAll]: SessionIPC.obtainAll,
-        };
+        [IPCSessionMaping.obtainAll]: SessionIPC.obtainAll,
+    };
 
     /**
      * 获取所有会话
@@ -29,9 +29,9 @@ export class SessionIPC extends BaseIPC {
         event: IpcMainInvokeEvent | null,
     ): Promise<string[]> {
         const sessionPath: string = resolve(
-            AppIPC.getPath(null, "sessionData"),
-            SessionIPC.pathName,
-        ),
+                AppIPC.getPath(null, "sessionData"),
+                SessionIPC.pathName,
+            ),
             stat: Stats = await FileIPC.stat(null, sessionPath);
         if (!stat.isDirectory()) return [];
         return await FileIPC.readdir(null, sessionPath);

@@ -8,7 +8,7 @@ export default class TextureCache extends MapCache<WebGLTexture> {
     /**
      * 默认纹理
      */
-    protected declare defaultTexture: WebGLTexture;
+    declare protected defaultTexture: WebGLTexture;
 
     /**
      * 分配
@@ -18,7 +18,8 @@ export default class TextureCache extends MapCache<WebGLTexture> {
     public allocate(texture: TextureAny, unit: number): WebGLTexture {
         const { uuid, source } = texture;
         if (this.has(uuid)) return this.get(uuid)!;
-        if (!(source instanceof HTMLImageElement) || !source.complete) return this.defaultTexture;
+        if (!(source instanceof HTMLImageElement) || !source.complete)
+            return this.defaultTexture;
 
         const webgltexture: WebGLTexture = this.gl.createTexture();
 

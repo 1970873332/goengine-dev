@@ -1,13 +1,16 @@
 import Value from "@r/core/object/attribute/Value";
 import Vector2 from "@r/core/object/math/vector/Vector2";
-import { BaseCTXNodePath } from "../Base";
-import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeEvent, DrawCTXNodeRule } from "../Draw";
+import { BaseCTXNodeEvent, BaseCTXNodePath } from "../Base";
+import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeRule } from "../Draw";
 
 /**
  * 圆弧节点
  */
-export default class Arc extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> {
-
+export default class Arc extends DrawCTXNode<
+    IConfig,
+    IStyle,
+    BaseCTXNodeEvent
+> {
     constructor(config?: IConfig) {
         super();
 
@@ -17,23 +20,24 @@ export default class Arc extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> 
     /**
      * @deprecated
      */
-    public declare size: Vector2;
+    declare public size: Vector2;
     /**
      * 角度
      */
-    public readonly angle = new Value<number>(0).bindCallback(this.updatePath2D.bind(this));
+    public readonly angle = new Value<number>(0).bindCallback(
+        this.updatePath2D.bind(this),
+    );
     /**
      * 半径
      */
-    public readonly radius = new Value<number>(0).bindCallback(this.updatePath2D.bind(this));
+    public readonly radius = new Value<number>(0).bindCallback(
+        this.updatePath2D.bind(this),
+    );
 
     public setConfig(config: IConfig): void {
         super.setConfig(config, true);
 
-        const {
-            angle = this.angle.value,
-            radius = this.angle.value,
-        } = config;
+        const { angle = this.angle.value, radius = this.angle.value } = config;
 
         this.angle.setter(angle);
         this.radius.setter(radius);
@@ -49,13 +53,17 @@ export default class Arc extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> 
             anchor: { x, y },
             angle: { value: angle },
             radius: { value: radius },
-            style: {
-                counterclockwise,
-                offsetAngle = 0
-            }
+            style: { counterclockwise, offsetAngle = 0 },
         } = this;
 
-        path.arc(-x, -y, radius, offsetAngle, offsetAngle + angle, counterclockwise);
+        path.arc(
+            -x,
+            -y,
+            radius,
+            offsetAngle,
+            offsetAngle + angle,
+            counterclockwise,
+        );
     }
 
     public applyStyle(ctx: Canvas.Context2D, style?: IStyle | undefined): void {
@@ -73,24 +81,15 @@ export default class Arc extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> 
     public draw(ctx: Canvas.Context2D, style?: IStyle): void {
         this.applyStyle(ctx, style);
 
-        const
-            {
-                path,
-            } = this,
-            {
-                fillStyle,
-                strokeStyle
-            } = style ?? this.style;
+        const { path } = this,
+            { fillStyle, strokeStyle } = style ?? this.style;
 
         fillStyle && ctx.fill(path);
         strokeStyle && ctx.stroke(path);
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            angle,
-            radius
-        } = target;
+        const { angle, radius } = target;
 
         this.angle.setter(angle.value);
         this.radius.setter(radius.value);
@@ -99,19 +98,22 @@ export default class Arc extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> 
     }
 
     public destroy(): void {
-        super.destroy();
-
         this.angle.clearCallback();
         this.radius.clearCallback();
 
         Object.assign(this, {
             angle: void 0,
-            radius: void 0
+            radius: void 0,
         });
+
+        super.destroy();
     }
 }
 
-interface IConfig extends Variant.Omit<DrawCTXNodeConfig, "style" | "size">, Partial<Pick<Arc, "style">> {
+interface IConfig
+    extends
+        Variant.Omit<DrawCTXNodeConfig, "style" | "size">,
+        Partial<Pick<Arc, "style">> {
     /**
      * 角度
      */
@@ -122,7 +124,9 @@ interface IConfig extends Variant.Omit<DrawCTXNodeConfig, "style" | "size">, Par
     radius?: number;
 }
 
-interface IStyle extends Partial<CanvasPathDrawingStyles & CanvasFillStrokeStyles> {
+interface IStyle extends Partial<
+    CanvasPathDrawingStyles & CanvasFillStrokeStyles
+> {
     /**
      * 偏移角度
      */
@@ -133,16 +137,25 @@ interface IStyle extends Partial<CanvasPathDrawingStyles & CanvasFillStrokeStyle
     counterclockwise?: boolean;
 }
 
-interface IRule extends Variant.Omit<DrawCTXNodeRule, "style">, Partial<Pick<IConfig, "style">> { }
+interface IRule
+    extends
+        Variant.Omit<DrawCTXNodeRule, "style">,
+        Partial<Pick<IConfig, "style">> {}
 
-interface IPath extends BaseCTXNodePath, Partial<Pick<IConfig, "angle" | "radius">> {
+interface IPath
+    extends BaseCTXNodePath, Partial<Pick<IConfig, "angle" | "radius">> {
     /**
      * 样式
      */
     style?: Partial<Pick<IStyle, "offsetAngle" | "counterclockwise">>;
 }
 
-export { IConfig as ArcConfig, IPath as ArcPath, IRule as ArcRule, IStyle as ArcStyle };
+export {
+    IConfig as ArcConfig,
+    IPath as ArcPath,
+    IRule as ArcRule,
+    IStyle as ArcStyle,
+};
 
 declare global {
     namespace Canvas {

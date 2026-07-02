@@ -1,4 +1,8 @@
-import { BrowserUtils, BrowserUtilsConstructorConfig, BrowserUtilsConstructorOptions } from "@r/electron/util/Browser";
+import {
+    BrowserUtils,
+    BrowserUtilsConstructorConfig,
+    BrowserUtilsConstructorOptions,
+} from "@r/electron/util/Browser";
 import { SessionUtils } from "@r/electron/util/Session";
 import { WebContentsUtils } from "@r/electron/util/WebContents";
 import {
@@ -24,15 +28,14 @@ export class BrowserIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [BrowserIPCMaping.capture]: BrowserIPC.capture,
-            [BrowserIPCMaping.clearCache]: BrowserIPC.clearCache,
-            [BrowserIPCMaping.clearStorage]: BrowserIPC.clearStorage,
-            [BrowserIPCMaping.openDevTools]: BrowserIPC.openDevTools,
-            [BrowserIPCMaping.closeDevTools]: BrowserIPC.closeDevTools,
-            [BrowserIPCMaping.executeJavaScript]: BrowserIPC.executeJavaScript,
-            [BrowserIPCMaping.obtainFocusedTarget]:
-                BrowserIPC.obtainFocusedTarget,
-        };
+        [BrowserIPCMaping.capture]: BrowserIPC.capture,
+        [BrowserIPCMaping.clearCache]: BrowserIPC.clearCache,
+        [BrowserIPCMaping.clearStorage]: BrowserIPC.clearStorage,
+        [BrowserIPCMaping.openDevTools]: BrowserIPC.openDevTools,
+        [BrowserIPCMaping.closeDevTools]: BrowserIPC.closeDevTools,
+        [BrowserIPCMaping.executeJavaScript]: BrowserIPC.executeJavaScript,
+        [BrowserIPCMaping.obtainFocusedTarget]: BrowserIPC.obtainFocusedTarget,
+    };
 
     /**
      * 清除缓存
@@ -135,9 +138,9 @@ export class BrowserIPC extends BaseIPC {
  */
 interface IConstructorOptions
     extends
-    BrowserWindowConstructorOptions,
-    WindowIPCConstructorOptions,
-    BrowserUtilsConstructorOptions { }
+        BrowserWindowConstructorOptions,
+        WindowIPCConstructorOptions,
+        BrowserUtilsConstructorOptions {}
 /**
  * 配置
  */
@@ -147,6 +150,5 @@ type TConstructorConfig = IConstructorOptions &
 
 export {
     TConstructorConfig as BrowserIPCConstructorConfig,
-    IConstructorOptions as BrowserIPCConstructorOptions
+    IConstructorOptions as BrowserIPCConstructorOptions,
 };
-

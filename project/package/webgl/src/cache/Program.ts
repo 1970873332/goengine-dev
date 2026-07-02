@@ -15,7 +15,10 @@ export default class ProgramCache extends MapCache<WebGLProgram> {
     ): WebGLProgram | undefined {
         if (this.has(shader.id)) return this.get(shader.id)!;
         const program: WebGLProgram = this.gl.createProgram(),
-            { vertex: { webglShader: vertexShader }, fragment: { webglShader: fragmentShader } } = shader;
+            {
+                vertex: { webglShader: vertexShader },
+                fragment: { webglShader: fragmentShader },
+            } = shader;
         vertexShader && this.gl.attachShader(program, vertexShader);
         fragmentShader && this.gl.attachShader(program, fragmentShader);
         this.gl.linkProgram(program);

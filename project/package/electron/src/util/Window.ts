@@ -1,6 +1,9 @@
 import { BaseWindow, BrowserWindow, WebContentsView } from "electron";
 import { BrowserIPCConstructorOptions } from "../ipc/util/Browser";
-import { WindowIPCConstructorOptions, WindowIPCWindow } from "../ipc/util/Window";
+import {
+    WindowIPCConstructorOptions,
+    WindowIPCWindow,
+} from "../ipc/util/Window";
 import WebViewManager from "../manager/WebView";
 import { BrowserUtils } from "./Browser";
 import { WebViewUtils } from "./WebView";

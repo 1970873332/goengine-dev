@@ -1,14 +1,21 @@
 import { DocumentUtils } from "@/package/core/temporary/util/Document";
-import { Alert, AlertProps, DialogProps as MuiDialogProps } from "@mui/material";
+import {
+    Alert,
+    AlertProps,
+    DialogProps as MuiDialogProps,
+} from "@mui/material";
 import { createElement, Fragment, ReactElement, ReactNode } from "react";
 import { createRoot, Root } from "react-dom/client";
-import { ContentDialog, ContentDialogConfig, ContentDialogProps } from "./dialog/Content";
+import {
+    ContentDialog,
+    ContentDialogConfig,
+    ContentDialogProps,
+} from "./dialog/Content";
 import {
     CustomDialog,
     CustomDialogConfig,
     CustomDialogProps,
 } from "./dialog/Custom";
-
 
 /**
  * 弹出管理器
@@ -153,7 +160,7 @@ export default abstract class PopupManager {
     }
 }
 
-interface IProps extends Partial<MuiDialogProps> { }
+interface IProps extends Partial<MuiDialogProps> {}
 
 interface IOptions {
     /**
@@ -182,6 +189,5 @@ interface IConfig {
 export {
     IConfig as PopupManagerConfig,
     IOptions as PopupManagerOptions,
-    IProps as PopupManagerProps
+    IProps as PopupManagerProps,
 };
-

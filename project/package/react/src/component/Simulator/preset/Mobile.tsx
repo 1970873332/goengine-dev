@@ -1,4 +1,7 @@
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import { ReactNode } from "react";
 import DeviceSimulator, { DeviceSimulatorProps } from "../common/Device";
 import MobileDeviceData from "../data/device/common/Mobile";
@@ -6,7 +9,10 @@ import MobileDeviceData from "../data/device/common/Mobile";
 /**
  * 移动端
  */
-export default class MobileSimulator extends ViewComponent<IProps, ViewComponentState> {
+export default class MobileSimulator extends ViewComponent<
+    IProps,
+    ViewComponentState
+> {
     public static readonly simulatorProps: DeviceSimulatorProps = {
         scale: 1,
         width: 390,
@@ -25,4 +31,4 @@ export default class MobileSimulator extends ViewComponent<IProps, ViewComponent
     }
 }
 
-interface IProps extends ViewComponentProps, Partial<DeviceSimulatorProps> { }
+interface IProps extends ViewComponentProps, Partial<DeviceSimulatorProps> {}

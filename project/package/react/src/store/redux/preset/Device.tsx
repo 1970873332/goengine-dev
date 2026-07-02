@@ -50,7 +50,7 @@ export class DeviceStore extends BaseStore<IState, IData> {
     }
 }
 
-interface IState extends Device { }
+interface IState extends Device {}
 
 interface IData {
     [EEvent.CHANGE_DEVICE]?: Partial<IState>;

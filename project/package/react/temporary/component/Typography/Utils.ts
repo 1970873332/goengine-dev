@@ -5,7 +5,6 @@ import { Preset } from "./data/Preset";
  * 排版工具类
  */
 export abstract class TypographyUtils {
-    
     public static normalConfig(type: TPreset): Partial<BoxProps> {
         const { size, weight, lineHeight, letterSpacing, textTransform } =
             Preset[type];
@@ -51,4 +50,3 @@ type TPreset =
     | "smallContent";
 
 export { TPreset as TypographyPresetType };
-

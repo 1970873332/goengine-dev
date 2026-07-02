@@ -20,7 +20,7 @@ export default class LanguageComponent<T extends IJSON> {
     /**
      * @param config 语言配置
      */
-    constructor(public config: T) { }
+    constructor(public config: T) {}
 
     /**
      * 获取语言
@@ -41,7 +41,6 @@ export default class LanguageComponent<T extends IJSON> {
 interface IJSON extends Record<
     string,
     Partial<{ [code in ECode | "default"]: string }>
-> { }
+> {}
 
 export { ECode as LanguageComponentCode };
-

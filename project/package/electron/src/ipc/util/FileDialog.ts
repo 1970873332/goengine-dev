@@ -15,10 +15,10 @@ export class FileDialogIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [IPCFileDialogMaping.saveFile]: FileDialogIPC.showFileSave,
-            [IPCFileDialogMaping.openFile]: FileDialogIPC.showFileOpen,
-            [IPCFileDialogMaping.openDir]: FileDialogIPC.showFileOpenDir,
-        };
+        [IPCFileDialogMaping.saveFile]: FileDialogIPC.showFileSave,
+        [IPCFileDialogMaping.openFile]: FileDialogIPC.showFileOpen,
+        [IPCFileDialogMaping.openDir]: FileDialogIPC.showFileOpenDir,
+    };
 
     /**
      * 选择文件

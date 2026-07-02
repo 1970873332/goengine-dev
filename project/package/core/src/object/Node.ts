@@ -1,6 +1,8 @@
 import DuplicatableComponent from "@r/core/component/fussy/Duplicatable";
 import { TaskComponentEvent } from "@r/core/component/Task";
-import MessageQueueManager, { MessageQueueManagerEvent } from "@r/core/manager/MessageQueue";
+import MessageQueueManager, {
+    MessageQueueManagerEvent,
+} from "@r/core/manager/MessageQueue";
 import Euler from "@r/core/object/math/transfrom/Euler";
 import Matrix4 from "./math/matrix/Matrix4";
 import Quaternion from "./math/transfrom/Quaternion";
@@ -12,7 +14,7 @@ import Vector3 from "./math/vector/Vector3";
 export default abstract class BaseNode<
     C extends IConfig,
     E extends IEvent,
-    T extends BaseNode<any, any, T>
+    T extends BaseNode<any, any, T>,
 > extends DuplicatableComponent<Func.CallBack<T>, E> {
     /**
      * 父节点
@@ -126,16 +128,21 @@ export default abstract class BaseNode<
             visible,
             instruct,
             controlled,
-            disableHelper
+            disableHelper,
         });
 
         scale && this.scale.set(scale.x, scale.y, scale.z, true);
         anchor && this.anchor.set(anchor.x, anchor.y, anchor.z, true);
         position && this.position.set(position.x, position.y, position.z, true);
-        rotation && (
-            this.rotation.set(rotation.x, rotation.y, rotation.z, this.rotation.order, true),
-            this.quaternion.fromEuler(this.rotation, true)
-        );
+        rotation &&
+            (this.rotation.set(
+                rotation.x,
+                rotation.y,
+                rotation.z,
+                this.rotation.order,
+                true,
+            ),
+            this.quaternion.fromEuler(this.rotation, true));
 
         this.updateMatrix();
     }
@@ -145,7 +152,7 @@ export default abstract class BaseNode<
      */
     public updateMatrix(): void {
         this.matrix.copy(
-            Matrix4.compose(this.position, this.quaternion, this.scale)
+            Matrix4.compose(this.position, this.quaternion, this.scale),
         );
         this.updateWorldMatrix();
     }
@@ -154,7 +161,9 @@ export default abstract class BaseNode<
      */
     public updateWorldMatrix(): void {
         if (this.parent) {
-            this.worldMatrix.copy(this.parent.worldMatrix).multiply(this.matrix);
+            this.worldMatrix
+                .copy(this.parent.worldMatrix)
+                .multiply(this.matrix);
         } else this.worldMatrix.copy(this.matrix);
 
         this.worldScale.fromMatrix(this.worldMatrix, "scale");
@@ -170,8 +179,7 @@ export default abstract class BaseNode<
      */
     public bindParent(parent: T): this {
         this.parent = parent;
-        parent.messageQueue &&
-            this.bindMessageQueue(parent.messageQueue);
+        parent.messageQueue && this.bindMessageQueue(parent.messageQueue);
         this.updateWorldMatrix();
         return this;
     }
@@ -244,7 +252,7 @@ export default abstract class BaseNode<
      * @param node
      */
     public add(...nodes: T[]): this {
-        nodes.forEach(item => {
+        nodes.forEach((item) => {
             item.bindParent(this as unknown as T);
             this.children.set(item.uuid, item);
         });
@@ -276,7 +284,7 @@ export default abstract class BaseNode<
      * @param destroy
      */
     public clear(destroy?: boolean): void {
-        this.children.forEach(item =>
+        this.children.forEach((item) =>
             destroy ? item.destroy() : item.unbindParent(),
         );
         this.children.clear();
@@ -314,7 +322,7 @@ export default abstract class BaseNode<
             visible,
             instruct,
             controlled,
-            disableHelper
+            disableHelper,
         });
 
         this.scale.copy(scale, true);
@@ -331,13 +339,7 @@ export default abstract class BaseNode<
 }
 
 interface IConfig extends Partial<
-    Pick<
-        IAny,
-        | "visible"
-        | "instruct"
-        | "controlled"
-        | "disableHelper"
-    >
+    Pick<IAny, "visible" | "instruct" | "controlled" | "disableHelper">
 > {
     /**
      * 锚点
@@ -357,13 +359,12 @@ interface IConfig extends Partial<
     rotation?: Partial<VectorObject.Vector3>;
 }
 
-interface IEvent extends TaskComponentEvent { }
+interface IEvent extends TaskComponentEvent {}
 
-type IAny = BaseNode<any, any, any>;
+type IAny = BaseNode<any, any, IAny>;
 
 export {
     IAny as BaseNodeAny,
     IConfig as BaseNodeConfig,
-    IEvent as BaseNodeEvent
+    IEvent as BaseNodeEvent,
 };
-

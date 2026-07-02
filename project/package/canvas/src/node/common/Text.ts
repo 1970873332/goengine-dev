@@ -1,29 +1,28 @@
 import { OFFSCREEN_CANVAS_2D } from "@r/canvas/manager/OffscreenCanvas";
 import Value from "@r/core/object/attribute/Value";
-import Vector2 from "@r/core/object/math/vector/Vector2";
 import Vector4 from "@r/core/object/math/vector/Vector4";
-import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeEvent, DrawCTXNodeRule } from "../Draw";
+import { BaseCTXNodeEvent } from "../Base";
+import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeRule } from "../Draw";
 
 /**
  * 文本节点
  */
-export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> {
+export default class Text extends DrawCTXNode<
+    IConfig,
+    IStyle,
+    BaseCTXNodeEvent
+> {
     /**
      * 测量文本
-     * @param target 
-     * @returns 
+     * @param target
+     * @returns
      */
     public static measure(target: Text): Vector4 | void {
         if (!OFFSCREEN_CANVAS_2D.ensureValid()) return;
 
-        const
-            {
+        const {
                 text: { value: textValue },
-                style: {
-                    maxWidth,
-                    textAlign,
-                    textBaseline
-                }
+                style: { maxWidth, textAlign, textBaseline },
             } = target,
             ctx = OFFSCREEN_CANVAS_2D.obtainCtx()!;
 
@@ -88,26 +87,23 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
     }
 
     /**
-     * @deprecated
-     */
-    public declare size: Vector2;
-    /**
      * 文本
      */
-    public readonly text = new Value<string>("").bindCallback(this.updateBound.bind(this));
+    public readonly text = new Value<string>("").bindCallback(
+        this.updateBound.bind(this),
+    );
     /**
      * 边界
      */
-    public readonly bound = Vector4.zero().bindCallback(this.updatePath2D.bind(this));
+    public readonly bound = Vector4.zero().bindCallback(
+        this.updatePath2D.bind(this),
+    );
 
     /**
      * 更新边界
      */
     public updateBound(): void {
-        const
-            {
-                bound
-            } = this,
+        const { bound } = this,
             measure = Text.measure(this);
 
         measure && bound.copy(measure);
@@ -116,9 +112,7 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
     public setConfig(config: IConfig): void {
         super.setConfig(config, true);
 
-        const {
-            text = this.text.value,
-        } = config;
+        const { text = this.text.value } = config;
 
         this.text.setter(text);
 
@@ -128,20 +122,13 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
     public updatePath2D(): void {
         this.path = new Path2D();
 
-        const
-            {
-                path,
-                bound: {
-                    ahead: {
-                        x,
-                        y
-                    },
-                    behind: {
-                        width,
-                        height
-                    }
-                },
-            } = this;
+        const {
+            path,
+            bound: {
+                ahead: { x, y },
+                behind: { width, height },
+            },
+        } = this;
 
         path.rect(x, y, width, height);
     }
@@ -168,14 +155,10 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
         this.applyStyle(ctx, style);
 
         const {
-            anchor: { x, y },
-            text: { value: textValue },
-            style: {
-                maxWidth,
-                fillStyle,
-                strokeStyle
-            }
-        } = this,
+                anchor: { x, y },
+                text: { value: textValue },
+                style: { maxWidth, fillStyle, strokeStyle },
+            } = this,
             options = [textValue, -x, -y, maxWidth] as const;
 
         fillStyle && ctx.fillText(...options);
@@ -183,10 +166,7 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            text,
-            bound,
-        } = target;
+        const { text, bound } = target;
 
         this.text.setter(text.value);
         this.bound.copy(bound, true);
@@ -195,8 +175,6 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
     }
 
     public destroy(): void {
-        super.destroy();
-
         this.text.clearCallback();
         this.bound.clearCallback();
 
@@ -204,29 +182,36 @@ export default class Text extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent>
             text: void 0,
             bound: void 0,
         });
-    }
 
+        super.destroy();
+    }
 }
 
-interface IConfig extends Variant.Omit<DrawCTXNodeConfig, "size" | "style">, Partial<Pick<Text, "style">> {
+interface IConfig
+    extends
+        Variant.Omit<DrawCTXNodeConfig, "size" | "style">,
+        Partial<Pick<Text, "style">> {
     /**
      * 文本
      */
     text?: string;
 }
 
-interface IStyle extends Partial<CanvasTextDrawingStyles & CanvasFillStrokeStyles> {
+interface IStyle extends Partial<
+    CanvasTextDrawingStyles & CanvasFillStrokeStyles
+> {
     /**
      * 最大宽度
      */
     maxWidth?: number;
 }
 
-interface IRule extends Variant.Omit<DrawCTXNodeRule, "style">, Partial<Pick<IConfig, "style">> { }
+interface IRule
+    extends
+        Variant.Omit<DrawCTXNodeRule, "style">,
+        Partial<Pick<IConfig, "style">> {}
 
-export {
-    IConfig as TextConfig, IRule as TextRule, IStyle as TextStyle
-};
+export { IConfig as TextConfig, IRule as TextRule, IStyle as TextStyle };
 
 declare global {
     namespace Canvas {

@@ -3,8 +3,7 @@ import { StringUtils } from "../util/String";
 /**
  * 事件目标
  */
-export class EventTarget<E extends {}>
-    extends globalThis.EventTarget {
+export class EventTarget<E extends {}> extends globalThis.EventTarget {
     /**
      * 唯一标识
      */
@@ -67,7 +66,7 @@ export class EventState<T extends {}> {
         protected target: TTarget<T>,
         protected type: keyof T & string,
         protected callback: (event: any) => void,
-    ) { }
+    ) {}
 
     /**
      * 休息
@@ -90,10 +89,6 @@ export class EventState<T extends {}> {
     }
 }
 
-type TTarget<T extends {}> =
-    | EventTarget<T>
-    | EEventTarget
-    | undefined
-    | null;
+type TTarget<T extends {}> = EventTarget<T> | EEventTarget | undefined | null;
 
 type EEventTarget = HTMLElement | Window | WebSocket;

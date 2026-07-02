@@ -3,9 +3,7 @@ import TaskComponent, { TaskComponentEvent } from "../Task";
 /**
  * 场景组件
  */
-export default class SceneComponent<
-    E extends IEvent,
-> extends TaskComponent<E> {
+export default class SceneComponent<E extends IEvent> extends TaskComponent<E> {
     /**
      * @param canvas 画布
      */
@@ -21,7 +19,7 @@ export default class SceneComponent<
      * 尺寸监听
      */
     protected readonly obsever: ResizeObserver = new ResizeObserver(
-        this.resize.bind(this)
+        this.resize.bind(this),
     );
     /**
      * 性能统计
@@ -64,14 +62,11 @@ export default class SceneComponent<
      * 重置尺寸
      */
     public resize(): void {
-        const {
-            clientWidth: width,
-            clientHeight: height
-        } = this;
+        const { clientWidth: width, clientHeight: height } = this;
 
         Object.assign(this.canvas, {
             width,
-            height
+            height,
         });
         Object.assign(this, {
             width,
@@ -100,18 +95,17 @@ export default class SceneComponent<
     }
 
     public destroy(): void {
-        super.destroy();
-
         if (this.stats) {
             this.stats.end();
             this.stats.dom.remove();
         }
         this.canvas.remove();
         this.obsever.disconnect();
+
+        super.destroy();
     }
 }
 
-interface IEvent extends TaskComponentEvent { }
+interface IEvent extends TaskComponentEvent {}
 
 export { IEvent as SceneComponentEvent };
-

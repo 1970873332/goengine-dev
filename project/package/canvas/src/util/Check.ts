@@ -1,4 +1,6 @@
-import OffscreenCanvas2DManager, { OFFSCREEN_CANVAS_2D } from "../manager/OffscreenCanvas";
+import OffscreenCanvas2DManager, {
+    OFFSCREEN_CANVAS_2D,
+} from "../manager/OffscreenCanvas";
 import { BaseCTXNodeAny } from "../node/Base";
 import { TransformConfig, TransformUtils } from "./Transform";
 
@@ -8,16 +10,19 @@ import { TransformConfig, TransformUtils } from "./Transform";
 export abstract class CheckUtils {
     /**
      * 获取命中节点
-     * @param param0 
-     * @param nodes 
-     * @param config 
-     * @returns 
+     * @param param0
+     * @param nodes
+     * @param config
+     * @returns
      */
-    public static obtainHitNodes({ x, y }: VectorObject.Vector2, nodes: Set<BaseCTXNodeAny>, config?: IHitConfig): BaseCTXNodeAny[] {
+    public static obtainHitNodes(
+        { x, y }: VectorObject.Vector2,
+        nodes: Set<BaseCTXNodeAny>,
+        config?: IHitConfig,
+    ): BaseCTXNodeAny[] {
         if (!OFFSCREEN_CANVAS_2D.ensureValid()) return [];
 
-        const
-            {
+        const {
                 single = true,
                 reverse = true,
                 checkAncestorsClip = true,
@@ -27,22 +32,23 @@ export abstract class CheckUtils {
             } = config ?? {},
             list: BaseCTXNodeAny[] = [];
 
-        for (let node of (reverse ? Array.from(nodes).reverse() : nodes)) {
-
+        for (let node of reverse ? Array.from(nodes).reverse() : nodes) {
             if (filterUnControlled && !node.controlled) continue;
 
             node = specified?.() ?? node;
 
-            const
-                {
-                    path,
-                    worldMatrix
-                } = node,
-                hit: boolean = !!OffscreenCanvas2DManager.applyMatrix(worldMatrix, ctx => ctx?.isPointInPath(path, x, y));
+            const { path, worldMatrix } = node,
+                hit: boolean = !!OffscreenCanvas2DManager.applyMatrix(
+                    worldMatrix,
+                    (ctx) => ctx?.isPointInPath(path, x, y),
+                );
 
             if (hit) {
                 // 检查祖先节点的 clip 区域
-                if (checkAncestorsClip && !this.checkAncestorsClip({ x, y }, node)) {
+                if (
+                    checkAncestorsClip &&
+                    !this.checkAncestorsClip({ x, y }, node)
+                ) {
                     continue;
                 }
 
@@ -57,24 +63,25 @@ export abstract class CheckUtils {
     /**
      * 检查祖先节点的裁剪区域
      * @param param0 视图坐标
-     * @param param1 
-     * @returns 
+     * @param param1
+     * @returns
      */
-    public static checkAncestorsClip({ x, y }: VectorObject.Vector2, node: BaseCTXNodeAny): boolean {
+    public static checkAncestorsClip(
+        { x, y }: VectorObject.Vector2,
+        node: BaseCTXNodeAny,
+    ): boolean {
         if (!OFFSCREEN_CANVAS_2D.ensureValid()) return false;
 
         let current = node.parent;
 
         while (current) {
-            const {
-                clip,
-                path,
-                parent,
-                worldMatrix
-            } = current;
+            const { clip, path, parent, worldMatrix } = current;
 
             if (clip) {
-                const clipHit: boolean = !!OffscreenCanvas2DManager.applyMatrix(worldMatrix, ctx => ctx?.isPointInPath(path, x, y));
+                const clipHit: boolean = !!OffscreenCanvas2DManager.applyMatrix(
+                    worldMatrix,
+                    (ctx) => ctx?.isPointInPath(path, x, y),
+                );
 
                 if (!clipHit) {
                     return false;
@@ -87,22 +94,25 @@ export abstract class CheckUtils {
         return true;
     }
     /**
-     * 检查命中样本
-     * @param param0 
-     * @param transform 
-     * @param sample 
-     * @returns 
+     * 检查命中路径
+     * @param param0
+     * @param path
+     * @param config
+     * @returns
      */
-    public static checkHitSample({ x, y }: VectorObject.Vector2, config: TransformConfig, sample: BaseCTXNodeAny): boolean {
+    public static checkHitPath2D(
+        { x, y }: VectorObject.Vector2,
+        path: Path2D,
+        config?: TransformConfig,
+    ): boolean {
         if (!OFFSCREEN_CANVAS_2D.ensureValid()) return false;
 
         const ctx = OFFSCREEN_CANVAS_2D.obtainCtx()!;
 
-        TransformUtils.transform(ctx, config);
+        config && TransformUtils.transform(ctx, config);
 
-        return ctx.isPointInPath(sample.path, x, y);
+        return ctx.isPointInPath(path, x, y);
     }
-
 }
 
 interface IHitConfig {
@@ -128,7 +138,7 @@ interface IHitConfig {
     filterUnControlled?: boolean;
     /**
      * 指定节点
-     * @returns 
+     * @returns
      */
     specified?: () => BaseCTXNodeAny;
 }

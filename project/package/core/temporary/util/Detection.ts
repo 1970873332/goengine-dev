@@ -15,12 +15,7 @@ export abstract class DetectionUtils {
         ctx: Canvas.Context2D,
         options: VectorAttr.Vector4,
     ): number {
-        const {
-            x = 0,
-            y = 0,
-            width = 0,
-            height = 0
-        } = options,
+        const { x = 0, y = 0, width = 0, height = 0 } = options,
             imageData: ImageData = ctx.getImageData(x, y, width, height),
             sum: number = Array.from(imageData.data).reduce((a, b) => a + b, 0);
 
@@ -41,7 +36,7 @@ export abstract class DetectionUtils {
                 x: options.x ?? 0,
                 y: options.y ?? 0,
                 width: options.width ?? 0,
-                height: options.height ?? 0
+                height: options.height ?? 0,
             },
             sum: number = DetectionUtils.sumRGBA(ctx, options),
             offsetNumber: number = 0.1;
@@ -80,60 +75,92 @@ export abstract class DetectionUtils {
     ): VectorAttr.Vector4 {
         // 四向探测
         const left: VectorAttr.Vector4 = DetectionUtils.boxSelection(
-            ctx,
-            Object.assign({ x: options.x, y: options.y, width: 1, height: 1 }, {
-                direction: "left",
-            } satisfies IDirection),
-        ),
+                ctx,
+                Object.assign(
+                    { x: options.x, y: options.y, width: 1, height: 1 },
+                    {
+                        direction: "left",
+                    } satisfies IDirection,
+                ),
+            ),
             right: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: options.x, y: options.y, width: 1, height: 1 }, {
-                    direction: "right",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: options.x, y: options.y, width: 1, height: 1 },
+                    {
+                        direction: "right",
+                    } satisfies IDirection,
+                ),
             ),
             top: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: options.x, y: options.y, width: 1, height: 1 }, {
-                    direction: "top",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: options.x, y: options.y, width: 1, height: 1 },
+                    {
+                        direction: "top",
+                    } satisfies IDirection,
+                ),
             ),
             bottom: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: options.x, y: options.y, width: 1, height: 1 }, {
-                    direction: "bottom",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: options.x, y: options.y, width: 1, height: 1 },
+                    {
+                        direction: "bottom",
+                    } satisfies IDirection,
+                ),
             ),
             // 合并
             boxs: VectorAttr.Vector4[] = [left, right, top, bottom],
             // 提取及数
-            minX: number = Math.min(...boxs.map((box: VectorAttr.Vector4) => box.x ?? 0)),
-            maxX: number = Math.max(...boxs.map((box: VectorAttr.Vector4) => box.x ?? 0)),
-            minY: number = Math.min(...boxs.map((box: VectorAttr.Vector4) => box.y ?? 0)),
-            maxY: number = Math.max(...boxs.map((box: VectorAttr.Vector4) => box.y ?? 0)),
+            minX: number = Math.min(
+                ...boxs.map((box: VectorAttr.Vector4) => box.x ?? 0),
+            ),
+            maxX: number = Math.max(
+                ...boxs.map((box: VectorAttr.Vector4) => box.x ?? 0),
+            ),
+            minY: number = Math.min(
+                ...boxs.map((box: VectorAttr.Vector4) => box.y ?? 0),
+            ),
+            maxY: number = Math.max(
+                ...boxs.map((box: VectorAttr.Vector4) => box.y ?? 0),
+            ),
             // 四向延申
             leftExtension: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: minX, y: minY, width: 1, height: maxY - minY }, {
-                    direction: "left",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: minX, y: minY, width: 1, height: maxY - minY },
+                    {
+                        direction: "left",
+                    } satisfies IDirection,
+                ),
             ),
             rightExtension: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: maxX, y: minY, width: 1, height: maxY - minY }, {
-                    direction: "right",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: maxX, y: minY, width: 1, height: maxY - minY },
+                    {
+                        direction: "right",
+                    } satisfies IDirection,
+                ),
             ),
             topExtension: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: minX, y: minY, width: maxX - minX, height: 1 }, {
-                    direction: "top",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: minX, y: minY, width: maxX - minX, height: 1 },
+                    {
+                        direction: "top",
+                    } satisfies IDirection,
+                ),
             ),
             bottomExtension: VectorAttr.Vector4 = DetectionUtils.boxSelection(
                 ctx,
-                Object.assign({ x: minX, y: maxY, width: maxX - minX, height: 1 }, {
-                    direction: "bottom",
-                } satisfies IDirection),
+                Object.assign(
+                    { x: minX, y: maxY, width: maxX - minX, height: 1 },
+                    {
+                        direction: "bottom",
+                    } satisfies IDirection,
+                ),
             ),
             // 合并
             boxExtensions: VectorAttr.Vector4[] = [
@@ -161,7 +188,7 @@ export abstract class DetectionUtils {
             y: minYExtension,
             width: maxXExtension - minXExtension,
             height: maxYExtension - minYExtension,
-        }
+        };
     }
 }
 

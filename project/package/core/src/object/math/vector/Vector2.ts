@@ -8,31 +8,26 @@ import Vector4 from "./Vector4";
 export default class Vector2 extends Vector<TArray, Vector2> {
     /**
      * 是否有效
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public static valid(v: Partial<VectorAttr.Vector2>): boolean {
-        const {
-            x,
-            y,
-            width,
-            height
-        } = v;
+        const { x, y, width, height } = v;
 
         return !!(x ?? width) && !!(y ?? height);
     }
     /**
      * 创建一个X向量
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public static fromX(v?: number): Vector2 {
         return new Vector2(v);
     }
     /**
      * 创建一个Y向量
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public static fromY(v?: number): Vector2 {
         return new Vector2(0, v);
@@ -46,15 +41,15 @@ export default class Vector2 extends Vector<TArray, Vector2> {
             y,
 
             width,
-            height
+            height,
         } = obj;
 
         return new Vector2(x ?? width, y ?? height);
     }
     /**
      * 创建一个标量向量
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public static fromScalar(v?: number): Vector2 {
         return new Vector2(v, v);
@@ -78,28 +73,28 @@ export default class Vector2 extends Vector<TArray, Vector2> {
     }
     /**
      * 创建一个零向量
-     * @returns 
+     * @returns
      */
     public static zero(): Vector2 {
         return new Vector2(0, 0);
     }
     /**
      * 创建一个单位向量
-     * @returns 
+     * @returns
      */
     public static one(): Vector2 {
         return new Vector2(1, 1);
     }
     /**
      * 创建一个x轴向量
-     * @returns 
+     * @returns
      */
     public static xAxis(): Vector2 {
         return Vector2.fromX(1);
     }
     /**
      * 创建一个y轴向量
-     * @returns 
+     * @returns
      */
     public static yAxis(): Vector2 {
         return Vector2.fromY(1);
@@ -156,18 +151,18 @@ export default class Vector2 extends Vector<TArray, Vector2> {
     }
     /**
      * 设置为标量
-     * @param v 
-     * @param silence 
-     * @returns 
+     * @param v
+     * @param silence
+     * @returns
      */
     public setScalar(v?: number, silence?: boolean): this {
         return this.set(v, v, silence);
     }
     /**
      * 设置
-     * @param x 
-     * @param y 
-     * @returns 
+     * @param x
+     * @param y
+     * @returns
      */
     public liveset(x?: number, y?: number): this {
         this.unifySetter(true, x, y);
@@ -336,14 +331,14 @@ export default class Vector2 extends Vector<TArray, Vector2> {
     }
     /**
      * 设置为零向量
-     * @returns 
+     * @returns
      */
     public zero(): this {
         return this.set(0, 0);
     }
     /**
      * 设置为单位向量
-     * @returns 
+     * @returns
      */
     public one(): this {
         return this.set(1, 1);

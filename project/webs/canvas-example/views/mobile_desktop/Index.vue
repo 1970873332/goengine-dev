@@ -1,11 +1,14 @@
 <template>
-    <canvas ref="canvasRef" style="margin: auto;width: 390px; height: 844px;"></canvas>
+    <canvas
+        ref="canvasRef"
+        style="margin: auto; width: 390px; height: 844px"
+    ></canvas>
 </template>
 
 <script lang="ts" setup>
-import { onMounted, onUnmounted, ref } from 'vue';
-import Map from './Map';
-import Desktop from './data/Desktop';
+import { onMounted, onUnmounted, ref } from "vue";
+import Map from "./Map";
+import Desktop from "./data/Desktop";
 
 let map: Map | undefined;
 const canvasRef = ref<HTMLCanvasElement | null>(null);

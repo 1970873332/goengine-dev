@@ -10,8 +10,11 @@ import { MathUtils } from "@r/core/util/Math";
 /**
  * 滑动模块
  */
-export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, IConfig, IEvent> {
-
+export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<
+    M,
+    IConfig,
+    TaskComponentEvent
+> {
     constructor(manager: M, config?: IConfig) {
         super(manager);
 
@@ -46,7 +49,9 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
     /**
      * 索引
      */
-    public readonly index = Vector2.zero().bindCallback(this.updateStep.bind(this));
+    public readonly index = Vector2.zero().bindCallback(
+        this.updateStep.bind(this),
+    );
     /**
      * 偏移
      */
@@ -58,64 +63,52 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
     /**
      * 目标位置
      */
-    protected readonly targetPosition = Vector3.zero().bindCallback(this.updateTime.bind(this));
+    protected readonly targetPosition = Vector3.zero().bindCallback(
+        this.updateTime.bind(this),
+    );
     /**
      * 是否激活
      */
-    public readonly actived = new Value<boolean>(false).bindCallback(this.handleChangedActived.bind(this));
+    public readonly actived = new Value<boolean>(false).bindCallback(
+        this.handleChangedActived.bind(this),
+    );
 
     /**
      * 变换
-     * @param point 
-     * @param position 
+     * @param point
+     * @param position
      */
     public transform(point: Vector2, position: Vector2): void {
         this.offset.copy(point.clone().sub(position));
     }
     /**
      * 跟随
-     * @param x 
-     * @param y 
+     * @param x
+     * @param y
      */
     public follow(point: Vector2): void {
-        const
-            {
+        const {
                 offset,
                 constraint,
                 trajectory,
-                manager: {
-                    position
-                }
+                manager: { position },
             } = this,
-            {
-                x,
-                y
-            } = point.clone().sub(offset).multiply(this.direction);
+            { x, y } = point.clone().sub(offset).multiply(this.direction);
 
         if (constraint) {
-            const
-                {
-                    x: minX,
-                    y: minY,
-                    x1: maxX,
-                    y1: maxY
-                } = constraint,
-                {
-                    x: dx,
-                    y: dy
-                } = this.damping;
+            const { x: minX, y: minY, x1: maxX, y1: maxY } = constraint,
+                { x: dx, y: dy } = this.damping;
 
             position.set(
                 MathUtils.clamp(x, minX - dx, maxX + dx),
-                MathUtils.clamp(y, minY - dy, maxY + dy)
+                MathUtils.clamp(y, minY - dy, maxY + dy),
             );
-        }
-        else position.set(x, y);
+        } else position.set(x, y);
 
         if (this.actived.value) {
             trajectory.push({
                 time: performance.now(),
-                position: point.clone().multiply(this.direction).toVector3()
+                position: point.clone().multiply(this.direction).toVector3(),
             });
             trajectory.length > 10 && trajectory.shift();
         }
@@ -125,8 +118,12 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
      */
     public applyMode(): void {
         switch (this.mode) {
-            case "step": this.applyStep(); break;
-            case "inertia": this.applyInertia(); break;
+            case "step":
+                this.applyStep();
+                break;
+            case "inertia":
+                this.applyInertia();
+                break;
         }
     }
     /**
@@ -134,43 +131,29 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
      * @param inertia 惯性
      */
     public applyInertia(inertia: number = 1): void {
-        const
-            {
+        const {
                 constraint,
                 targetPosition,
-                manager: {
-                    position
-                }
+                manager: { position },
             } = this,
             coe: number = 100 * inertia,
             velocity: Vector2 = this.obtainVelocity(),
             direction: Vector3 = this.obtainDirection(),
-            extend: Vector3 = velocity.toVector3().format(item => Math.min(coe * 5, Math.abs(item) * coe)),
+            extend: Vector3 = velocity
+                .toVector3()
+                .format((item) => Math.min(coe * 5, Math.abs(item) * coe)),
             result: Vector3 = position.clone().sub(direction.multiply(extend));
 
         if (constraint) {
-            const
-                {
-                    x: minX,
-                    y: minY,
-                    x1: maxX,
-                    y1: maxY
-                } = constraint,
-                {
-                    x: dx,
-                    y: dy
-                } = this.damping,
-                {
-                    x,
-                    y
-                } = result;
+            const { x: minX, y: minY, x1: maxX, y1: maxY } = constraint,
+                { x: dx, y: dy } = this.damping,
+                { x, y } = result;
 
             targetPosition.liveset(
                 MathUtils.clamp(x, minX - dx, maxX + dx),
-                MathUtils.clamp(y, minY - dy, maxY + dy)
+                MathUtils.clamp(y, minY - dy, maxY + dy),
             );
-        }
-        else targetPosition.liveCopy(result);
+        } else targetPosition.liveCopy(result);
 
         this.trajectory.length = 0;
     }
@@ -180,23 +163,16 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
     public applyStep(): void {
         if (!this.manager.parent) return;
 
-        const
-            {
+        const {
                 index,
                 targetPosition,
                 manager: {
                     position,
-                    size: {
-                        width,
-                        height
-                    },
+                    size: { width, height },
                     parent: {
-                        size: {
-                            width: pw,
-                            height: ph
-                        }
-                    }
-                }
+                        size: { width: pw, height: ph },
+                    },
+                },
             } = this,
             velocity: Vector2 = this.obtainVelocity(),
             direction: Vector3 = this.obtainDirection(true),
@@ -204,11 +180,18 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
             slowY: boolean = velocity.y < 0.5 && velocity.y > 0.05,
             nextX: number = index.x + direction.x,
             nextY: number = index.y + direction.y,
-            distance: Vector3 = targetPosition.clone().sub(position).format(Math.abs);
+            distance: Vector3 = targetPosition
+                .clone()
+                .sub(position)
+                .format(Math.abs);
 
         index.set(
-            (slowX && distance.x < pw / 4) ? index.x : MathUtils.clamp(nextX, 0, Math.ceil(width / pw) - 1),
-            (slowY && distance.y < ph / 4) ? index.y : MathUtils.clamp(nextY, 0, Math.ceil(height / ph) - 1)
+            slowX && distance.x < pw / 4
+                ? index.x
+                : MathUtils.clamp(nextX, 0, Math.ceil(width / pw) - 1),
+            slowY && distance.y < ph / 4
+                ? index.y
+                : MathUtils.clamp(nextY, 0, Math.ceil(height / ph) - 1),
         );
     }
     /**
@@ -229,80 +212,51 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
     protected updateStep(): void {
         if (!this.manager.parent) return;
 
-        const
-            {
+        const {
                 index,
                 constraint,
                 targetPosition,
                 manager: {
                     parent: {
-                        size: {
-                            width: pw,
-                            height: ph
-                        }
-                    }
-                }
+                        size: { width: pw, height: ph },
+                    },
+                },
             } = this,
-            {
-                x,
-                y
-            } = index,
+            { x, y } = index,
             result = new Vector3(-pw * x, -ph * y);
 
         if (constraint) {
-            const
-                {
-                    x: minX,
-                    y: minY,
-                    x1: maxX,
-                    y1: maxY
-                } = constraint,
-                {
-                    x: dx,
-                    y: dy
-                } = this.damping,
-                {
-                    x,
-                    y
-                } = result;
+            const { x: minX, y: minY, x1: maxX, y1: maxY } = constraint,
+                { x: dx, y: dy } = this.damping,
+                { x, y } = result;
 
             targetPosition.liveset(
                 MathUtils.clamp(x, minX - dx, maxX + dx),
-                MathUtils.clamp(y, minY - dy, maxY + dy)
+                MathUtils.clamp(y, minY - dy, maxY + dy),
             );
-        }
-        else targetPosition.liveCopy(result);
+        } else targetPosition.liveCopy(result);
     }
     /**
      * 获取速度
      */
     protected obtainVelocity(): Vector2 {
-        const
-            {
-                trajectory
-            } = this,
-            {
-                length: len
-            } = trajectory;
+        const { trajectory } = this,
+            { length: len } = trajectory;
 
         if (len > 1) {
-            const
-                {
+            const {
                     time: lt,
-                    position: {
-                        x: lx,
-                        y: ly
-                    }
+                    position: { x: lx, y: ly },
                 } = trajectory[len - 1],
                 {
                     time: ft,
-                    position: {
-                        x: fx,
-                        y: fy
-                    }
+                    position: { x: fx, y: fy },
                 } = trajectory[0];
 
-            return new Vector2(Math.abs(lx - fx), Math.abs(ly - fy)).divideScalar(lt - ft);
+            return new Vector2(
+                Math.abs(lx - fx),
+                Math.abs(ly - fy),
+            ).divideScalar(lt - ft);
         }
 
         return Vector2.zero();
@@ -312,25 +266,17 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
      * @param unit 是否单位化
      */
     protected obtainDirection(unit?: boolean): Vector3 {
-        const
-            {
-                trajectory
-            } = this,
-            {
-                length: len
-            } = trajectory;
+        const { trajectory } = this,
+            { length: len } = trajectory;
         if (len > 1) {
-            const
-                {
-                    position: lp
-                } = trajectory[len - 1],
-                {
-                    position: fp
-                } = trajectory[len - 2],
+            const { position: lp } = trajectory[len - 1],
+                { position: fp } = trajectory[len - 2],
                 result = fp.clone().sub(lp);
 
             if (unit) {
-                return result.format(item => !!item ? (item > 0 ? 1 : -1) : item);
+                return result.format((item) =>
+                    !!item ? (item > 0 ? 1 : -1) : item,
+                );
             }
 
             return result;
@@ -342,28 +288,21 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
      */
     protected obtainConstraint(constraint: TConstraint): Vector4 | undefined {
         const {
-            manager: {
-                size,
-                parent,
-            }
+            manager: { size, parent },
         } = this;
 
         if (!parent) return;
 
         switch (constraint) {
             case "bound":
-                const
-                    {
-                        size: {
-                            width: pw,
-                            height: ph
-                        }
+                const {
+                        size: { width: pw, height: ph },
                     } = parent,
-                    {
-                        width,
-                        height
-                    } = size,
-                    rect = new Vector2(Math.max(pw, width), Math.max(ph, height))
+                    { width, height } = size,
+                    rect = new Vector2(
+                        Math.max(pw, width),
+                        Math.max(ph, height),
+                    );
 
                 return parent?.size.clone().sub(rect).toVector4();
         }
@@ -385,16 +324,21 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
                 break;
             case "string":
                 constraintResult = this.obtainConstraint(constraint);
-                this.manager.size.bindCallback(() => this.constraint = this.obtainConstraint(constraint));
-                this.manager.parent?.size.bindCallback(() => this.constraint = this.obtainConstraint(constraint));
+                this.manager.size.bindCallback(
+                    () => (this.constraint = this.obtainConstraint(constraint)),
+                );
+                this.manager.parent?.size.bindCallback(
+                    () => (this.constraint = this.obtainConstraint(constraint)),
+                );
                 break;
-            default: constraintResult = constraint;
+            default:
+                constraintResult = constraint;
         }
 
         Object.assign(this, {
             mode,
             duration,
-            constraint: constraintResult
+            constraint: constraintResult,
         });
 
         damping && this.damping.copy(damping, true);
@@ -410,51 +354,42 @@ export default class SlideMod<M extends BaseCTXNodeAny> extends ModComponent<M, 
 
         if (this.actived.value || !this.mode) return;
 
-        const
-            {
+        const {
                 duration,
                 startTime,
                 constraint,
                 targetPosition,
-                manager: {
-                    position
-                },
+                manager: { position },
             } = this,
             elapsed: number = time - startTime,
             progress: number = Math.min(elapsed / duration, 1);
 
-        position.add(targetPosition.clone().sub(position).multiplyScalar(progress));
+        position.add(
+            targetPosition.clone().sub(position).multiplyScalar(progress),
+        );
 
         if (constraint && position.equals(targetPosition)) {
-            const
-                {
-                    x,
-                    y
-                } = position,
-                {
-                    x: minX,
-                    y: minY,
-                    x1: maxX,
-                    y1: maxY
-                } = constraint;
+            const { x, y } = position,
+                { x: minX, y: minY, x1: maxX, y1: maxY } = constraint;
 
             targetPosition.liveset(
                 MathUtils.clamp(x, minX, maxX),
-                MathUtils.clamp(y, minY, maxY)
+                MathUtils.clamp(y, minY, maxY),
             );
         }
     }
-
 }
 
-interface IConfig extends Partial<Pick<IAny, "duration" | "direction" | "damping" | "mode">> {
+interface IConfig extends Partial<
+    Pick<IAny, "duration" | "direction" | "damping" | "mode">
+> {
     /**
      * 约束
      */
-    constraint?: Poly.resolveFunc<IAny["constraint"], [BaseCTXNodeAny]> | TConstraint;
+    constraint?:
+        | Poly.resolveFunc<IAny["constraint"], [BaseCTXNodeAny]>
+        | TConstraint;
 }
-
-interface IEvent extends TaskComponentEvent { }
 
 interface ITrack {
     /**
@@ -479,10 +414,6 @@ type TConstraint = "bound";
  */
 type TMode = "step" | "inertia";
 
-type IAny = SlideMod<any>;
+type IAny = SlideMod<BaseCTXNodeAny>;
 
-export {
-    IAny as SlideModAny,
-    IConfig as SlideModConfig
-};
-
+export { IAny as SlideModAny, IConfig as SlideModConfig };

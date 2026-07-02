@@ -24,12 +24,9 @@ export default class OrthographicCamera extends Camera<IConfig, IEvent> {
     /**
      * 视角配置
      */
-    public readonly viewConfig = new Vector4(
-        1,
-        1,
-        -1,
-        -1,
-    ).bindCallback(this.updateProjectionMatrix.bind(this));
+    public readonly viewConfig = new Vector4(1, 1, -1, -1).bindCallback(
+        this.updateProjectionMatrix.bind(this),
+    );
 
     public setConfig(config: IConfig): void {
         super.setConfig(config);
@@ -87,10 +84,7 @@ export default class OrthographicCamera extends Camera<IConfig, IEvent> {
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            config,
-            viewConfig
-        } = target;
+        const { config, viewConfig } = target;
 
         this.config.copy(config, true);
         this.viewConfig.copy(viewConfig, true);
@@ -126,7 +120,6 @@ interface IConfig extends CameraConfig {
     far?: number;
 }
 
-interface IEvent extends CameraEvent { }
+interface IEvent extends CameraEvent {}
 
 export { IConfig as isOrthographicCameraConfig };
-

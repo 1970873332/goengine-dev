@@ -22,7 +22,7 @@ export abstract class CanvasUtils {
         ctx?.putImageData(imageData, 0, 0);
 
         return URL.createObjectURL(
-            await canvas.convertToBlob({ type: "image/png" })
+            await canvas.convertToBlob({ type: "image/png" }),
         );
     }
     /**

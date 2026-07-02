@@ -5,12 +5,12 @@ import DuplicatableComponent from "@r/core/component/fussy/Duplicatable";
  */
 export default abstract class Matrix<
     T extends number[],
-    B extends Matrix<T, B>
+    B extends Matrix<T, B>,
 > extends DuplicatableComponent<Func.CallBack<B>, {}> {
     /**
      * 矩阵
      */
-    public declare m: T;
+    declare public m: T;
 
     /**
      * 设置

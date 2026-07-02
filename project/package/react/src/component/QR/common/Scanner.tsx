@@ -1,7 +1,10 @@
 import { CloseOutlined } from "@mui/icons-material";
 import { Box, IconButton } from "@mui/material";
 import PopupManager from "@r/react/component/Popup/Manager";
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import {
     Html5Qrcode,
     QrcodeErrorCallback,
@@ -13,7 +16,10 @@ import { SubFully } from "../../Wrap/common/SubFully";
 /**
  * 二维码扫描仪
  */
-export default class QRScanner extends ViewComponent<IProps, ViewComponentState> {
+export default class QRScanner extends ViewComponent<
+    IProps,
+    ViewComponentState
+> {
     /**
      * 扫描器
      */

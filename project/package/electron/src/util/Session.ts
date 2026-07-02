@@ -13,10 +13,10 @@ export abstract class SessionUtils {
     public static obtainBrowserSession(winID?: number): Session | undefined {
         return typeof winID === "number"
             ? (() => {
-                if (winID)
-                    return WebContentsUtils.obtainBrowserContents(winID)
-                        ?.session;
-            })()
+                  if (winID)
+                      return WebContentsUtils.obtainBrowserContents(winID)
+                          ?.session;
+              })()
             : session.defaultSession;
     }
     /**
@@ -26,10 +26,10 @@ export abstract class SessionUtils {
     public static obtainWebViewSession(viewID?: string): Session | undefined {
         return typeof viewID === "string"
             ? (() => {
-                if (viewID)
-                    return WebContentsUtils.obtainWebViewContents(viewID)
-                        ?.session;
-            })()
+                  if (viewID)
+                      return WebContentsUtils.obtainWebViewContents(viewID)
+                          ?.session;
+              })()
             : session.defaultSession;
     }
     /**
@@ -83,25 +83,24 @@ export abstract class SessionUtils {
  */
 type TConfig =
     | {
-        /**
-         * 分区
-         * @default default
-         */
-        partition: string;
-        /**
-         * 是否缓存
-         * @default true
-         */
-        cache?: boolean;
-        /**
-         * 是否持久化
-         * @default true
-         */
-        persistent?: boolean;
-    }
+          /**
+           * 分区
+           * @default default
+           */
+          partition: string;
+          /**
+           * 是否缓存
+           * @default true
+           */
+          cache?: boolean;
+          /**
+           * 是否持久化
+           * @default true
+           */
+          persistent?: boolean;
+      }
     | {
-        partition?: never;
-    };
+          partition?: never;
+      };
 
 export { TConfig as SessionUtilsConfig };
-

@@ -4,11 +4,11 @@ import { DeviceStoreState } from "@r/react/store/redux/preset/Device";
  * 设备数据基类
  */
 export default abstract class BaseDeviceData implements DeviceStoreState {
-    public declare  pad: boolean;
-    public declare  ios: boolean;
-    public declare  mobile: boolean;
-    public declare  wechat: boolean;
-    public declare  android: boolean;
-    public declare  desktop: boolean;
-    public declare  landscape: boolean;
+    declare public pad: boolean;
+    declare public ios: boolean;
+    declare public mobile: boolean;
+    declare public wechat: boolean;
+    declare public android: boolean;
+    declare public desktop: boolean;
+    declare public landscape: boolean;
 }

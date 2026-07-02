@@ -10,14 +10,9 @@ export const TypographyBox = forwardRef(
         const { preset, children, ...Rest } = props;
 
         return (
-            <Box
-                ref={ref}
-                {
-                ...TypographyUtils.normalConfig(preset)
-                }
-                {...Rest} >
+            <Box ref={ref} {...TypographyUtils.normalConfig(preset)} {...Rest}>
                 {children}
-            </Box >
+            </Box>
         );
     },
 );
@@ -40,4 +35,3 @@ type TConfig = {
 };
 
 export { TConfig as TypographyBoxConfig };
-

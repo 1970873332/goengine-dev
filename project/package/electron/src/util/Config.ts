@@ -109,19 +109,19 @@ export abstract class ConfigUtils {
             },
             // 偏好选项
             webPreferencesOptions: BrowserViewConstructorOptions["webPreferences"] =
-            {
-                preload: mergeConfig?.preload
-                    ? resolve(import.meta.dirname, preload)
-                    : void 0,
-                session: mergeConfig?.partition
-                    ? session.fromPartition(
-                        mergeConfig.persistent
-                            ? `persist:${mergeConfig.partition}`
-                            : mergeConfig.partition,
-                        { cache: !!mergeConfig.cache },
-                    )
-                    : session.defaultSession,
-            },
+                {
+                    preload: mergeConfig?.preload
+                        ? resolve(import.meta.dirname, preload)
+                        : void 0,
+                    session: mergeConfig?.partition
+                        ? session.fromPartition(
+                              mergeConfig.persistent
+                                  ? `persist:${mergeConfig.partition}`
+                                  : mergeConfig.partition,
+                              { cache: !!mergeConfig.cache },
+                          )
+                        : session.defaultSession,
+                },
             // 最终选项
             finalOptions: WebViewIPCConstructorOptions = {
                 ...mergeConfig,

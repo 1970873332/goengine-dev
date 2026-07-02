@@ -45,15 +45,15 @@ export default class ResourceTwinComponent<
  * 双向资源配置类
  */
 export abstract class ResourceTwinConfig extends ResourcePathConfig {
-    public declare JSON: IJSON;
+    declare public JSON: IJSON;
     /**
      * 前者
      */
-    public declare readonly former: string;
+    declare public readonly former: string;
     /**
      * 后者
      */
-    public declare readonly latter: string;
+    declare public readonly latter: string;
 }
 
 interface IJSON extends ResourceComponentJSON {

@@ -25,13 +25,13 @@ export class WindowIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [WindowIPCMaping.close]: WindowIPC.close,
-            [WindowIPCMaping.verify]: WindowIPC.verify,
-            [WindowIPCMaping.openBase]: WindowIPC.openBaseWindow,
-            [WindowIPCMaping.openBrowser]: WindowIPC.openBrowserWindow,
-            [WindowIPCMaping.applyState]: WindowIPC.applyWindowState,
-            [WindowIPCMaping.obtainScreenSize]: WindowIPC.obtainScreenSize,
-        };
+        [WindowIPCMaping.close]: WindowIPC.close,
+        [WindowIPCMaping.verify]: WindowIPC.verify,
+        [WindowIPCMaping.openBase]: WindowIPC.openBaseWindow,
+        [WindowIPCMaping.openBrowser]: WindowIPC.openBrowserWindow,
+        [WindowIPCMaping.applyState]: WindowIPC.applyWindowState,
+        [WindowIPCMaping.obtainScreenSize]: WindowIPC.obtainScreenSize,
+    };
 
     /**
      * 验证
@@ -55,7 +55,7 @@ export class WindowIPC extends BaseIPC {
         config?: TConstructorConfig,
     ): Promise<number> {
         const options: IConstructorOptions =
-            await ConfigUtils.configureBaseWindowOptions(config),
+                await ConfigUtils.configureBaseWindowOptions(config),
             win: BaseWindow = new BaseWindow(options);
         // 应用窗口状态
         await WindowUtils.applyState(win, options);
@@ -73,7 +73,7 @@ export class WindowIPC extends BaseIPC {
         config?: BrowserIPCConstructorConfig,
     ): Promise<number> {
         const options: BrowserIPCConstructorOptions =
-            await ConfigUtils.configureBrowserWindowOptions(config),
+                await ConfigUtils.configureBrowserWindowOptions(config),
             win: BrowserWindow = new BrowserWindow(options),
             webContents: WebContents = win.webContents;
         // 应用窗口状态
@@ -156,6 +156,5 @@ type TWindow = BaseWindow | BrowserWindow;
 export {
     TConstructorConfig as WindowIPCConstructorConfig,
     IConstructorOptions as WindowIPCConstructorOptions,
-    TWindow as WindowIPCWindow
+    TWindow as WindowIPCWindow,
 };
-

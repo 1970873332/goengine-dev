@@ -29,35 +29,35 @@ export default class Euler extends Vector<TEuler, Euler> {
     }
     /**
      * 创建一个零欧拉角
-     * @param order 
-     * @returns 
+     * @param order
+     * @returns
      */
     public static zero(order?: Poly.resolveFunc<TOrder>): Euler {
         return new Euler(0, 0, 0, order);
     }
     /**
      * 创建一个X向量
-     * @param v 
-     * @param order 
-     * @returns 
+     * @param v
+     * @param order
+     * @returns
      */
     public static fromX(v?: number, order?: Poly.resolveFunc<TOrder>): Euler {
         return new Euler(v, 0, 0, order);
     }
     /**
      * 创建一个Y向量
-     * @param v 
-     * @param order 
-     * @returns 
+     * @param v
+     * @param order
+     * @returns
      */
     public static fromY(v?: number, order?: Poly.resolveFunc<TOrder>): Euler {
         return new Euler(0, v, 0, order);
     }
     /**
      * 创建一个Z向量
-     * @param v 
-     * @param order 
-     * @returns 
+     * @param v
+     * @param order
+     * @returns
      */
     public static fromZ(v?: number, order?: Poly.resolveFunc<TOrder>): Euler {
         return new Euler(0, 0, v, order);
@@ -74,16 +74,13 @@ export default class Euler extends Vector<TEuler, Euler> {
         this.reckSilendSetter(this.rorder, order);
     }
 
-    public readonly rz = new Value<number>(
-        0,
-        {
-            set: (nv) => this.safety(nv)
-        }
-    ).bindCallback(this.trigger.bind(this));
+    public readonly rz = new Value<number>(0, {
+        set: (nv) => this.safety(nv),
+    }).bindCallback(this.trigger.bind(this));
 
-    public readonly rorder = new Value<TOrder>(
-        "XYZ",
-    ).bindCallback(this.trigger.bind(this));
+    public readonly rorder = new Value<TOrder>("XYZ").bindCallback(
+        this.trigger.bind(this),
+    );
 
     public get z(): number {
         return this.rz.value;
@@ -126,7 +123,7 @@ export default class Euler extends Vector<TEuler, Euler> {
     }
     /**
      * 设置Z
-     * @param v 
+     * @param v
      */
     public setZ(v: number): void {
         this.z = v;
@@ -283,8 +280,8 @@ export default class Euler extends Vector<TEuler, Euler> {
     }
     /**
      * 设置为零欧拉角
-     * @param order 
-     * @returns 
+     * @param order
+     * @returns
      */
     public zero(order?: TOrder): this {
         return this.set(0, 0, 0, order);
@@ -308,4 +305,3 @@ type TEuler = [number, number, number, Infer.Unite<TOrder>];
 type TOrder = "XYZ" | "YXZ" | "ZXY" | "ZYX" | "YZX" | "XZY";
 
 export { TOrder as EulerOrder };
-

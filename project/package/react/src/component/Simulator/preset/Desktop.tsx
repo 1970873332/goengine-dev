@@ -1,4 +1,7 @@
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import { ReactNode } from "react";
 import DeviceSimulator, { DeviceSimulatorProps } from "../common/Device";
 import DesktopDeviceData from "../data/device/common/Desktop";
@@ -6,7 +9,10 @@ import DesktopDeviceData from "../data/device/common/Desktop";
 /**
  * 桌面端
  */
-export default class DesktopSimulator extends ViewComponent<IProps, ViewComponentState> {
+export default class DesktopSimulator extends ViewComponent<
+    IProps,
+    ViewComponentState
+> {
     public static readonly simulatorProps: DeviceSimulatorProps = {
         scale: 0.5,
         width: 1920,
@@ -25,4 +31,4 @@ export default class DesktopSimulator extends ViewComponent<IProps, ViewComponen
     }
 }
 
-interface IProps extends ViewComponentProps, Partial<DeviceSimulatorProps> { }
+interface IProps extends ViewComponentProps, Partial<DeviceSimulatorProps> {}

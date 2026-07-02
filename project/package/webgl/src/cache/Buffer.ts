@@ -7,8 +7,10 @@ import { State } from "./State";
 /**
  * 缓冲缓存
  */
-export default class BufferCache extends WeakMapCache<ArrayBuffer, WebGLBuffer> {
-
+export default class BufferCache extends WeakMapCache<
+    ArrayBuffer,
+    WebGLBuffer
+> {
     /**
      * 缓冲
      * @param id
@@ -29,7 +31,7 @@ export default class BufferCache extends WeakMapCache<ArrayBuffer, WebGLBuffer> 
         // 绑定属性缓冲
         Object.keys(geometry.attribute).forEach((key) => {
             const attribute: ArrayAttribute<Float32Array<ArrayBuffer>> =
-                geometry.attribute[key as keyof BaseGeometryAttribute]!,
+                    geometry.attribute[key as keyof BaseGeometryAttribute]!,
                 source: ArrayBuffer = attribute.array.buffer,
                 buffer: WebGLBuffer = this.buffer(source),
                 local: number =

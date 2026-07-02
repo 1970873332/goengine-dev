@@ -10,10 +10,10 @@ export class AppIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [AppIPCMaping.getPath]: AppIPC.getPath,
-            [AppIPCMaping.getAppPath]: AppIPC.getAppPath,
-            [AppIPCMaping.getAllPath]: AppIPC.getAllPath,
-        };
+        [AppIPCMaping.getPath]: AppIPC.getPath,
+        [AppIPCMaping.getAppPath]: AppIPC.getAppPath,
+        [AppIPCMaping.getAllPath]: AppIPC.getAllPath,
+    };
 
     /**
      * 获取所有路径
@@ -84,4 +84,3 @@ type TPathName =
     | "crashDumps";
 
 export { TAllPath as AppIPCAllPath, TPathName as AppIPCPathName };
-

@@ -5,7 +5,7 @@ export abstract class TimeUtils {
     /**
      * 标准化时间格式
      * @param date Date
-     * @returns 
+     * @returns
      */
     public static normal(date: Date = new Date()): string {
         const year = date.getFullYear(),

@@ -27,9 +27,7 @@ export default abstract class Camera<
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            projectionMatrix
-        } = target;
+        const { projectionMatrix } = target;
 
         this.projectionMatrix.copy(projectionMatrix, true);
 
@@ -37,11 +35,10 @@ export default abstract class Camera<
     }
 }
 
-interface IConfig extends BaseGLNodeConfig { }
+interface IConfig extends BaseGLNodeConfig {}
 
-interface IEvent extends BaseGLNodeEvent { }
+interface IEvent extends BaseGLNodeEvent {}
 
 type IAny = Camera<any, any>;
 
 export { IAny as CameraAny, IConfig as CameraConfig, IEvent as CameraEvent };
-

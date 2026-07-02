@@ -17,12 +17,9 @@ export default class MeshMaterial extends BaseMaterial<IConfig, IEvent> {
 
 interface IConfig
     extends
-    MaterialConfig,
-    Partial<Pick<MeshMaterial, "texture" | "textureAlpha">> { }
+        MaterialConfig,
+        Partial<Pick<MeshMaterial, "texture" | "textureAlpha">> {}
 
-interface IEvent extends BaseMaterialEvent { }
+interface IEvent extends BaseMaterialEvent {}
 
-export {
-    IConfig as BaseMeshMaterialConfig
-};
-
+export { IConfig as BaseMeshMaterialConfig };

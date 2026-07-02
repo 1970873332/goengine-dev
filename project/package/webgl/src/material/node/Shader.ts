@@ -7,9 +7,10 @@ import BaseMaterial, { BaseMaterialEvent, MaterialConfig } from "../Base";
 /**
  * 着色器材质
  */
-export default class ShaderMaterial<
-    T extends IUniforms
-> extends BaseMaterial<IConfig<T>, IEvent> {
+export default class ShaderMaterial<T extends IUniforms> extends BaseMaterial<
+    IConfig<T>,
+    IEvent
+> {
     /**
      * uniforms
      */
@@ -26,11 +27,7 @@ export default class ShaderMaterial<
     public setConfig(config: IConfig<T>): void {
         super.setConfig(config);
 
-        const {
-            vertex,
-            fragment,
-            uniforms
-        } = config;
+        const { vertex, fragment, uniforms } = config;
 
         Object.assign(this, { uniforms });
 
@@ -54,7 +51,7 @@ interface IConfig<T extends IUniforms> extends MaterialConfig {
     fragment?: string;
 }
 
-interface IEvent extends BaseMaterialEvent { }
+interface IEvent extends BaseMaterialEvent {}
 
 interface IAttribute {
     /**
@@ -67,7 +64,6 @@ interface IAttribute {
     value: unknown;
 }
 
-interface IUniforms extends Record<string, IAttribute> { }
+interface IUniforms extends Record<string, IAttribute> {}
 
 export { IUniforms as ShaderMaterialUniform };
-

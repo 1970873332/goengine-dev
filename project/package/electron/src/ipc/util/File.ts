@@ -22,15 +22,15 @@ export class FileIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [IPCFileMaping.isDir]: FileIPC.isDir,
-            [IPCFileMaping.mkdir]: FileIPC.mkdir,
-            [IPCFileMaping.rmdir]: FileIPC.rmdir,
-            [IPCFileMaping.readdir]: FileIPC.readdir,
-            [IPCFileMaping.isFile]: FileIPC.isFile,
-            [IPCFileMaping.unlink]: FileIPC.unlink,
-            [IPCFileMaping.readFile]: FileIPC.readFile,
-            [IPCFileMaping.copyFile]: FileIPC.copyFile,
-        };
+        [IPCFileMaping.isDir]: FileIPC.isDir,
+        [IPCFileMaping.mkdir]: FileIPC.mkdir,
+        [IPCFileMaping.rmdir]: FileIPC.rmdir,
+        [IPCFileMaping.readdir]: FileIPC.readdir,
+        [IPCFileMaping.isFile]: FileIPC.isFile,
+        [IPCFileMaping.unlink]: FileIPC.unlink,
+        [IPCFileMaping.readFile]: FileIPC.readFile,
+        [IPCFileMaping.copyFile]: FileIPC.copyFile,
+    };
 
     /**
      * 获取文件信息

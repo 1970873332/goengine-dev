@@ -68,7 +68,7 @@ export const ContentDialog = forwardRef(
     },
 );
 
-interface IProps extends PopupManagerProps { }
+interface IProps extends PopupManagerProps {}
 
 interface IConfig extends PopupManagerConfig {
     /**
@@ -108,4 +108,3 @@ interface IConfig extends PopupManagerConfig {
 }
 
 export { IConfig as ContentDialogConfig, IProps as ContentDialogProps };
-

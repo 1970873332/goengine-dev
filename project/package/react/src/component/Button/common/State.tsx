@@ -1,4 +1,9 @@
-import { buttonClasses, ButtonProps, Button as MuiButton, styled } from "@mui/material";
+import {
+    buttonClasses,
+    ButtonProps,
+    Button as MuiButton,
+    styled,
+} from "@mui/material";
 import { StringUtils } from "@r/react/util/String";
 import { ForwardedRef, forwardRef, ReactNode } from "react";
 
@@ -38,7 +43,8 @@ const Root = styled(MuiButton)(({ theme }) => {
         cursor: `pointer`,
         transition: `all 150ms ease`,
         ":hover": hover,
-        [StringUtils.normalStyledName(buttonClasses.focusVisible)]: focusVisible,
+        [StringUtils.normalStyledName(buttonClasses.focusVisible)]:
+            focusVisible,
         [StringUtils.normalStyledName(buttonClasses.disabled)]: disabled,
     };
 });

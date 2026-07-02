@@ -1,7 +1,12 @@
 import { DocumentUtils } from "@/package/core/temporary/util/Document";
 import { RequestUtils } from "@r/core/util/Request";
-import ExhibitVideo, { VideoProps } from "@r/react/component/Video/common/Exhibit";
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ExhibitVideo, {
+    VideoProps,
+} from "@r/react/component/Video/common/Exhibit";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import clsx from "clsx";
 import {
     ComponentPropsWithoutRef,

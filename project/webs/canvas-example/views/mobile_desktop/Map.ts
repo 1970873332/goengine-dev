@@ -4,17 +4,17 @@ import BaseCTXNode, { BaseCTXNodeAny } from "@r/canvas/node/Base";
 import Image from "@r/canvas/node/common/Image";
 import Text from "@r/canvas/node/common/Text";
 import Scroll from "@r/canvas/node/component/Scroll";
-import Entrust, { EntrustAny } from "@r/canvas/node/mutation/Entrust";
+import Entrust, { EntrustAny } from "@r/canvas/node/advanced/Entrust";
 import Group from "@r/canvas/node/wrap/Group";
 import Value from "@r/core/object/attribute/Value";
 import Vector2 from "@r/core/object/math/vector/Vector2";
 import Vector3 from "@r/core/object/math/vector/Vector3";
 import { EventState } from "@r/core/supplement/Event";
+import { ArrayUtils } from "@r/core/util/Array";
 import Interaction from "@r/web/control/Interaction";
 import { Components } from "./type/Component";
 
 export default class MobileDesktopMap extends CTXMap {
-
     constructor(canvas: HTMLCanvasElement) {
         super(canvas);
     }
@@ -30,7 +30,9 @@ export default class MobileDesktopMap extends CTXMap {
     /**
      * 悬浮节点
      */
-    private hoverNode = new Value<BaseCTXNode<any, any> | undefined>(void 0).bindCallback(this.change.bind(this));
+    private hoverNode = new Value<BaseCTXNode<any, any> | undefined>(
+        void 0,
+    ).bindCallback(this.change.bind(this));
     /**
      * 分页数据
      */
@@ -38,7 +40,9 @@ export default class MobileDesktopMap extends CTXMap {
         /**
          * 分页节点
          */
-        paginNode: new Value<EntrustAny | undefined>(void 0).bindCallback(this.paginChange.bind(this)),
+        paginNode: new Value<EntrustAny | undefined>(void 0).bindCallback(
+            this.paginChange.bind(this),
+        ),
         /**
          * 分页控制节点
          */
@@ -47,15 +51,22 @@ export default class MobileDesktopMap extends CTXMap {
     /**
      * 命中事件状态
      */
-    private hitEventState = new EventState(this.hitMod, "active", this.handleHit.bind(this));
+    private hitEventState = new EventState(
+        this.hitMod,
+        "active",
+        this.handleHit.bind(this),
+    );
 
     /**
      * 分析
-     * @param list 
-     * @param parent 
+     * @param list
+     * @param parent
      */
-    public analysis(list: Components.ComponentItem[], parent: BaseCTXNodeAny = this.scene): void {
-        list.forEach(item => {
+    public analysis(
+        list: Components.ComponentItem[],
+        parent: BaseCTXNodeAny = this.scene,
+    ): void {
+        list.forEach((item) => {
             let node = this.obtain(item);
 
             if (!node) return;
@@ -64,16 +75,15 @@ export default class MobileDesktopMap extends CTXMap {
 
             if (node instanceof Image) {
                 this.hitMod.moveNodes.add(node);
-            }
-            else if (node instanceof Scroll) node = node.group;
+            } else if (node instanceof Scroll) node = node.group;
 
             item.children && this.analysis(item.children, node);
         });
     }
     /**
      * 获取
-     * @param item 
-     * @returns 
+     * @param item
+     * @returns
      */
     private obtain(item: Components.ComponentItem): BaseCTXNodeAny | void {
         const position = Vector3.fromArray(item.position);
@@ -82,15 +92,23 @@ export default class MobileDesktopMap extends CTXMap {
             case "scene":
                 // 特殊处理背景
                 if (item.background) {
-                    const {
-                        clientWidth,
-                        clientHeight
-                    } = this;
+                    const { clientWidth, clientHeight } = this;
                     switch (item.backgroundType) {
                         case "video":
-                            return this.obtain({ type: "video", src: item.background, size: [clientWidth, clientHeight], autoplay: true, controlled: false });
+                            return this.obtain({
+                                type: "video",
+                                src: item.background,
+                                size: [clientWidth, clientHeight],
+                                autoplay: true,
+                                controlled: false,
+                            });
                         default:
-                            return this.obtain({ type: "image", src: item.background, size: [clientWidth, clientHeight], controlled: false });
+                            return this.obtain({
+                                type: "image",
+                                src: item.background,
+                                size: [clientWidth, clientHeight],
+                                controlled: false,
+                            });
                     }
                 }
                 break;
@@ -107,11 +125,12 @@ export default class MobileDesktopMap extends CTXMap {
                         constraint: "bound",
                         direction: Vector2.fromX(1),
                         damping: Vector2.fromScalar(50),
-                    }
+                    },
                 });
 
                 scroll.slideMod.index.bindCallback(({ x }) => {
-                    this.paginData.paginNode.value = this.paginData.paginControls[x];
+                    this.paginData.paginNode.value =
+                        this.paginData.paginControls[x];
                 });
 
                 return scroll;
@@ -124,33 +143,31 @@ export default class MobileDesktopMap extends CTXMap {
 
                 return group;
             case "image":
-                const
-                    image = new Image({
-                        position,
-                        controlled: item.controlled,
-                        source: {
-                            type: "img",
-                            src: item.src,
-                            mode: item.mode ?? "auto",
-                            size: Vector2.fromArray(item.size),
-                        },
-                        style: { filter: item.filter },
-                    });
+                const image = new Image({
+                    position,
+                    controlled: item.controlled,
+                    source: {
+                        type: "img",
+                        src: item.src,
+                        mode: item.mode ?? "auto",
+                        size: Vector2.fromArray(item.size),
+                    },
+                    style: { filter: item.filter },
+                });
 
                 return image;
             case "video":
-                const
-                    video = new Image({
-                        position,
-                        controlled: item.controlled,
+                const video = new Image({
+                    position,
+                    controlled: item.controlled,
+                    size: Vector2.fromArray(item.size),
+                    source: {
+                        type: "video",
+                        src: item.src,
+                        mode: item.mode ?? "auto",
                         size: Vector2.fromArray(item.size),
-                        source: {
-                            type: "video",
-                            src: item.src,
-                            mode: item.mode ?? "auto",
-                            size: Vector2.fromArray(item.size),
-                        },
-                    });
+                    },
+                });
 
                 return video;
             case "text":
@@ -162,14 +179,22 @@ export default class MobileDesktopMap extends CTXMap {
                         textAlign: item.align,
                         textBaseline: item.baseline,
                         font: `${item.size} sans-serif`,
-                        fillStyle: item.color ?? "#fff"
-                    }
+                        fillStyle: item.color ?? "#fff",
+                    },
                 });
 
                 return text;
             case "entrust":
-                const list = item.components.map(component => this.obtain(component)).filter(item => item) as BaseCTXNode<any, any>[];
-                const entrust = new Entrust({ position, controlled: item.controlled, targets: Object.fromEntries(list.map((item, index) => [index, item])) });
+                const list = item.components
+                    .map((component) => this.obtain(component))
+                    .filter((item) => item) as BaseCTXNode<any, any>[];
+                const entrust = new Entrust({
+                    position,
+                    controlled: item.controlled,
+                    targets: Object.fromEntries(
+                        list.map((item, index) => [index, item]),
+                    ),
+                });
                 this.paginData.paginNode.value ??= entrust;
                 this.paginData.paginControls.push(entrust);
                 return entrust;
@@ -191,7 +216,9 @@ export default class MobileDesktopMap extends CTXMap {
     /**
      * 处理命中
      */
-    private handleHit({ detail: { type, node, offset } }: CustomEvent<HitModNode>): void {
+    private handleHit({
+        detail: { type, node, offset },
+    }: CustomEvent<HitModNode>): void {
         switch (type) {
             case "move":
                 this.hoverNode.value = node;
@@ -206,12 +233,29 @@ export default class MobileDesktopMap extends CTXMap {
     }
 
     public destroy(): void {
-        super.destroy();
+        ArrayUtils.traverse(
+            this.scene.children,
+            (item) => item instanceof Image && item.clearRely(),
+        );
 
         this.hitEventState.break();
 
+        this.hoverNode.clearCallback();
+
+        this.paginData.paginControls.length = 0;
+        this.paginData.paginNode.clearCallback();
+
         this.hitMod.destroy();
         this.interaction.destroy();
-    }
 
+        Object.assign(this, {
+            hitMod: void 0,
+            hoverNode: void 0,
+            paginData: void 0,
+            interaction: void 0,
+            hitEventState: void 0,
+        });
+
+        super.destroy();
+    }
 }

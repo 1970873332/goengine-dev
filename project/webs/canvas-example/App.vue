@@ -2,12 +2,17 @@
     <div class="examples-layout">
         <!-- 左侧缩略图列表 -->
         <aside class="examples-sidebar">
-            <div class="sidebar-header" style="-webkit-app-region: drag;">
+            <div class="sidebar-header" style="-webkit-app-region: drag">
                 <h2>Examples</h2>
             </div>
             <nav class="examples-list">
-                <router-link v-for="item in List" :key="item.path" :to="item.path" class="example-item"
-                    :class="{ active: currentRoute === item.path }">
+                <router-link
+                    v-for="item in List"
+                    :key="item.path"
+                    :to="item.path"
+                    class="example-item"
+                    :class="{ active: currentRoute === item.path }"
+                >
                     <div class="example-thumbnail">
                         <span class="example-icon">{{ item.icon }}</span>
                     </div>
@@ -24,9 +29,9 @@
 </template>
 
 <script lang="ts" setup>
-import { computed } from 'vue';
-import { useRoute } from 'vue-router';
-import List from './router/List';
+import { computed } from "vue";
+import { useRoute } from "vue-router";
+import List from "./router/List";
 
 const route = useRoute();
 const currentRoute = computed(() => route.path);

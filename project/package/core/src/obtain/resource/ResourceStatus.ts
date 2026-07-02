@@ -42,7 +42,7 @@ export default class ResourceStatusComponent<
  * 资源状态配置类
  */
 export abstract class ResourceStatusConfig extends ResourcePathConfig {
-    public declare JSON: IJSON;
+    declare public JSON: IJSON;
 }
 
 interface IJSON extends ResourceComponentJSON {

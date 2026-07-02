@@ -16,8 +16,8 @@ export class SocksIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [IPCSocksMaping.connect]: SocksIPC.connect,
-        };
+        [IPCSocksMaping.connect]: SocksIPC.connect,
+    };
 
     /**
      * 连接

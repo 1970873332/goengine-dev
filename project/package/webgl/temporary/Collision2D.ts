@@ -15,16 +15,16 @@ export default class Collision2D<
     M extends BaseMaterialAny,
     B extends Matter2D,
     C extends IConfig,
-    E extends {}
+    E extends {},
 > extends Mesh<G, M, C, E> {
-
     constructor(geometry?: G, material?: M, body?: B, config?: C) {
         super(geometry, material, config);
 
         this.body.setter(body);
-        config?.position && this.setBodyConfig({
-            position: Vector3.fromObject(config.position),
-        });
+        config?.position &&
+            this.setBodyConfig({
+                position: Vector3.fromObject(config.position),
+            });
         console.error("这里刚体配置需要完善");
     }
 
@@ -35,12 +35,12 @@ export default class Collision2D<
     /**
      * 刚体
      */
-    public body = new Value<
-        B | undefined
-    >(void 0).bindCallback((prev, next) => {
-        prev && this.removeToPhysics();
-        next && this.appendToPhysics();
-    });
+    public body = new Value<B | undefined>(void 0).bindCallback(
+        (prev, next) => {
+            prev && this.removeToPhysics();
+            next && this.appendToPhysics();
+        },
+    );
     /**
      * 物理
      */
@@ -85,24 +85,15 @@ export default class Collision2D<
      * @returns
      */
     public followBody(): void {
-        const {
-            value: bodyValue
-        } = this.body;
+        const { value: bodyValue } = this.body;
 
         if (!bodyValue?.body.value) return;
 
         const {
-            body: {
-                value
-            }
+            body: { value },
         } = bodyValue;
 
-        this.position.copy(
-            new Vector3(
-                value.position.x,
-                -value.position.y,
-            ),
-        );
+        this.position.copy(new Vector3(value.position.x, -value.position.y));
         this.rotation.copy(new Euler(0, 0, -value.angle));
     }
     /**
@@ -113,9 +104,7 @@ export default class Collision2D<
     public setBodyConfig(
         config: Pick<IBodyDefinition, "position" | "angle">,
     ): this {
-        const {
-            value
-        } = this.body;
+        const { value } = this.body;
         if (value?.body.value) {
             const body: Body = value.body.value;
             config.position && Body.setPosition(body, config.position);
@@ -128,12 +117,10 @@ export default class Collision2D<
     public setConfig(config: C): void {
         super.setConfig(config);
 
-        const {
-            autofollow = this.autofollow
-        } = config;
+        const { autofollow = this.autofollow } = config;
 
         Object.assign(this, {
-            autofollow
+            autofollow,
         });
     }
 
@@ -172,11 +159,10 @@ interface IPhysics {
     destroy: () => void;
 }
 
-type IAny = Collision2D<any, any, any, any, any>;
+type IAny = Collision2D<BaseGeometryAny, BaseMaterialAny, Matter2D, any, any>;
 
 export {
     IAny as Collision2DAny,
     IConfig as Collision2DConfig,
-    IPhysics as Physics
+    IPhysics as Physics,
 };
-

@@ -1,4 +1,7 @@
-import { RouteConfig as BaseRouteConfig, RouteObject as BaseRouteObject } from "@r/web/router/Config";
+import {
+    RouteConfig as BaseRouteConfig,
+    RouteObject as BaseRouteObject,
+} from "@r/web/router/Config";
 import { ReactNode } from "react";
 import { LinkProps, RouteObject } from "react-router-dom";
 /**
@@ -63,9 +66,4 @@ type TRouteObject = RouteObject &
         loadingNode?: ReactNode;
     };
 
-export {
-    IRoute as Route,
-    IEvent as RouteEvent,
-    TRouteObject as RouteObject
-};
-
+export { IRoute as Route, IEvent as RouteEvent, TRouteObject as RouteObject };

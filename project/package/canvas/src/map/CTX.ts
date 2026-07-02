@@ -1,17 +1,21 @@
 import Scene from "@r/canvas/node/wrap/Scene";
 import CanvasRenderer from "@r/canvas/render/Canvas";
-import CanvasComponent, { CanvasComponentEvent } from "@r/core/component/draw/Canvas";
+import CanvasComponent, {
+    CanvasComponentEvent,
+} from "@r/core/component/draw/Canvas";
 
 /**
  * 2D画布场景
  */
-export default abstract class CTXMap extends CanvasComponent<IEvent> {
-
-    constructor(canvas: HTMLCanvasElement, config?: CanvasRenderingContext2DSettings) {
+export default abstract class CTXMap extends CanvasComponent<CanvasComponentEvent> {
+    constructor(
+        canvas: HTMLCanvasElement,
+        config?: CanvasRenderingContext2DSettings,
+    ) {
         super(canvas, "2d", {
             alpha: true,
             antialias: true,
-            ...config
+            ...config,
         });
     }
     /**
@@ -30,11 +34,9 @@ export default abstract class CTXMap extends CanvasComponent<IEvent> {
     }
 
     public destroy(): void {
-        super.destroy();
-
         this.scene.destroy();
         this.canvasRenderer.destroy();
+
+        super.destroy();
     }
 }
-
-interface IEvent extends CanvasComponentEvent { }

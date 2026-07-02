@@ -23,9 +23,7 @@ import { Route, RouteConfig, RouteObject } from "./Config";
 export default class RouterComponent extends Component<IProps, IState> {
     constructor(props: IProps) {
         super(props);
-        const {
-            title = document.title
-        } = this.config;
+        const { title = document.title } = this.config;
 
         document.title = title;
     }
@@ -77,10 +75,7 @@ export default class RouterComponent extends Component<IProps, IState> {
      */
     protected deconstrusctionRoutes(item: RouteObject[]): ReactNode {
         return item.map(
-            (
-                { path, element, children, loseNode, Component },
-                index,
-            ) => {
+            ({ path, element, children, loseNode, Component }, index) => {
                 return (
                     <Fragment key={index}>
                         {element && (
@@ -103,10 +98,7 @@ export default class RouterComponent extends Component<IProps, IState> {
                             />
                         )}
                         {!!loseNode && (
-                            <RouteDom
-                                path="*"
-                                element={this.config.loseNode}
-                            />
+                            <RouteDom path="*" element={this.config.loseNode} />
                         )}
                     </Fragment>
                 );
@@ -149,12 +141,13 @@ export default class RouterComponent extends Component<IProps, IState> {
     protected redirectRouter(): void {
         if (!this.config.redirect) return;
         const routePath: string = `/${LinkUtils.hashRoutes.join("/")}`,
-            findTargetRoute: RouteObject | undefined =
-                this.state.routes.find((item) => item.path === routePath);
+            findTargetRoute: RouteObject | undefined = this.state.routes.find(
+                (item) => item.path === routePath,
+            );
         const config: Route = {
-            ...this.config.rule,
-            body: { from: routePath },
-        },
+                ...this.config.rule,
+                body: { from: routePath },
+            },
             redirect: RouteObject["redirect"] = findTargetRoute?.redirect;
         switch (typeof redirect) {
             case "boolean":
@@ -173,8 +166,7 @@ export default class RouterComponent extends Component<IProps, IState> {
      * @param rule
      */
     public to(rule: Route): void {
-        const findTargetRoute: RouteObject | undefined =
-            this.state.routes.find(
+        const findTargetRoute: RouteObject | undefined = this.state.routes.find(
                 (item) =>
                     item.path?.split("?")[0] ===
                     this.format(rule.to)?.split("?")[0],
@@ -243,7 +235,9 @@ export default class RouterComponent extends Component<IProps, IState> {
      * 路由改变
      */
     protected changed(): void {
-        window.dispatchEvent(new CustomEvent("changeRoute", { detail: this.state.rule }));
+        window.dispatchEvent(
+            new CustomEvent("changeRoute", { detail: this.state.rule }),
+        );
     }
 
     componentDidMount(): void {
@@ -278,4 +272,3 @@ interface IProps {
 }
 
 export { IProps as RouterProps, IState as RouterState };
-

@@ -1,5 +1,11 @@
-import WebViewManager, { ManagerWebViewData } from "@r/electron/manager/WebView";
-import { BrowserUtils, BrowserUtilsConstructorConfig, BrowserUtilsConstructorOptions } from "@r/electron/util/Browser";
+import WebViewManager, {
+    ManagerWebViewData,
+} from "@r/electron/manager/WebView";
+import {
+    BrowserUtils,
+    BrowserUtilsConstructorConfig,
+    BrowserUtilsConstructorOptions,
+} from "@r/electron/util/Browser";
 import { ConfigUtils } from "@r/electron/util/Config";
 import { SessionUtils } from "@r/electron/util/Session";
 import { WebContentsUtils } from "@r/electron/util/WebContents";
@@ -26,30 +32,30 @@ export class WebViewIPC extends BaseIPC {
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     > = {
-            [WebViewIPCMaping.obtain]: WebViewIPC.obtain,
-            [WebViewIPCMaping.obtainID]: WebViewIPC.obtainID,
-            [WebViewIPCMaping.obtainAll]: WebViewIPC.obtainAll,
-            [WebViewIPCMaping.clearCache]: WebViewIPC.clearCache,
-            [WebViewIPCMaping.clearStorage]: WebViewIPC.clearStorage,
-            [WebViewIPCMaping.goto]: WebViewIPC.goto,
-            [WebViewIPCMaping.send]: WebViewIPC.send,
-            [WebViewIPCMaping.stop]: WebViewIPC.stop,
-            [WebViewIPCMaping.close]: WebViewIPC.close,
-            [WebViewIPCMaping.agent]: WebViewIPC.agent,
-            [WebViewIPCMaping.delete]: WebViewIPC.delete,
-            [WebViewIPCMaping.reload]: WebViewIPC.reload,
-            [WebViewIPCMaping.attach]: WebViewIPC.attach,
-            [WebViewIPCMaping.detach]: WebViewIPC.detach,
-            [WebViewIPCMaping.capture]: WebViewIPC.capture,
-            [WebViewIPCMaping.readyState]: WebViewIPC.readyState,
-            [WebViewIPCMaping.openDevTools]: WebViewIPC.openDevTools,
-            [WebViewIPCMaping.verifyAttached]: WebViewIPC.verifyAttached,
-            [WebViewIPCMaping.executeJavaScript]: WebViewIPC.executeJavaScript,
-            [WebViewIPCMaping.specifyBounds]: WebViewIPC.specifyBounds,
-            [WebViewIPCMaping.specifyVisible]: WebViewIPC.specifyVisible,
-            [WebViewIPCMaping.specifyBackgroundColor]:
-                WebViewIPC.specifyBackgroundColor,
-        };
+        [WebViewIPCMaping.obtain]: WebViewIPC.obtain,
+        [WebViewIPCMaping.obtainID]: WebViewIPC.obtainID,
+        [WebViewIPCMaping.obtainAll]: WebViewIPC.obtainAll,
+        [WebViewIPCMaping.clearCache]: WebViewIPC.clearCache,
+        [WebViewIPCMaping.clearStorage]: WebViewIPC.clearStorage,
+        [WebViewIPCMaping.goto]: WebViewIPC.goto,
+        [WebViewIPCMaping.send]: WebViewIPC.send,
+        [WebViewIPCMaping.stop]: WebViewIPC.stop,
+        [WebViewIPCMaping.close]: WebViewIPC.close,
+        [WebViewIPCMaping.agent]: WebViewIPC.agent,
+        [WebViewIPCMaping.delete]: WebViewIPC.delete,
+        [WebViewIPCMaping.reload]: WebViewIPC.reload,
+        [WebViewIPCMaping.attach]: WebViewIPC.attach,
+        [WebViewIPCMaping.detach]: WebViewIPC.detach,
+        [WebViewIPCMaping.capture]: WebViewIPC.capture,
+        [WebViewIPCMaping.readyState]: WebViewIPC.readyState,
+        [WebViewIPCMaping.openDevTools]: WebViewIPC.openDevTools,
+        [WebViewIPCMaping.verifyAttached]: WebViewIPC.verifyAttached,
+        [WebViewIPCMaping.executeJavaScript]: WebViewIPC.executeJavaScript,
+        [WebViewIPCMaping.specifyBounds]: WebViewIPC.specifyBounds,
+        [WebViewIPCMaping.specifyVisible]: WebViewIPC.specifyVisible,
+        [WebViewIPCMaping.specifyBackgroundColor]:
+            WebViewIPC.specifyBackgroundColor,
+    };
 
     /**
      * 获取
@@ -62,12 +68,12 @@ export class WebViewIPC extends BaseIPC {
         config?: TConstructorConfig,
     ): Promise<string> {
         const options: IConstructorOptions =
-            await ConfigUtils.configureWebViewOptions(config),
+                await ConfigUtils.configureWebViewOptions(config),
             preview: WebContentsView | undefined =
                 WebViewManager.obtainInstance().get(options.viewID),
             { id, view }: ManagerWebViewData =
                 !config?.close &&
-                    WebContentsUtils.effective(preview?.webContents)
+                WebContentsUtils.effective(preview?.webContents)
                     ? { id: options.viewID!, view: preview! }
                     : await WebViewManager.obtainInstance().obtain(options);
         // 指定是否可见
@@ -295,7 +301,7 @@ export class WebViewIPC extends BaseIPC {
         winID: number,
     ): void {
         const webview: WebContentsView | undefined =
-            WebViewManager.obtainInstance().get(id),
+                WebViewManager.obtainInstance().get(id),
             view: View | undefined = WindowUtils.obtain(winID)?.contentView;
         WebViewIPC.specifyVisible(event, id, true);
         webview && view && BrowserUtils.attach(webview, view);
@@ -312,7 +318,7 @@ export class WebViewIPC extends BaseIPC {
         winID: number,
     ): void {
         const webview: WebContentsView | undefined =
-            WebViewManager.obtainInstance().get(id),
+                WebViewManager.obtainInstance().get(id),
             view: View | undefined = WindowUtils.obtain(winID)?.contentView;
         WebViewIPC.specifyVisible(event, id, false);
         webview && view && BrowserUtils.detach(webview, view);
@@ -415,6 +421,5 @@ type TConstructorConfig = IConstructorOptions & BrowserUtilsConstructorConfig;
 
 export {
     TConstructorConfig as WebViewIPCConstructorConfig,
-    IConstructorOptions as WebViewIPCConstructorOptions
+    IConstructorOptions as WebViewIPCConstructorOptions,
 };
-

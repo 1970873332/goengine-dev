@@ -12,18 +12,20 @@ export const OFFSCREEN_CANVAS_2D = new OffscreenCanvasObject("2d");
 export default abstract class OffscreenCanvas2DManager {
     /**
      * 应用矩阵
-     * @param matrix 
-     * @param callback 
-     * @returns 
+     * @param matrix
+     * @param callback
+     * @returns
      */
-    public static applyMatrix<T>(matrix: Matrix4, callback?: (ctx: OffscreenCanvasRenderingContext2D) => T): T | undefined {
+    public static applyMatrix<T>(
+        matrix: Matrix4,
+        callback?: (ctx: OffscreenCanvasRenderingContext2D) => T,
+    ): T | undefined {
         if (!OFFSCREEN_CANVAS_2D.valid()) return;
 
-        const
-            ctx = OFFSCREEN_CANVAS_2D.obtainCtx()!;
+        const ctx = OFFSCREEN_CANVAS_2D.obtainCtx()!;
 
         TransformUtils.transformMatrix(ctx, matrix);
 
         return callback?.(ctx);
     }
-} 
+}

@@ -10,7 +10,7 @@ export default abstract class BaseServerManager {
     /**
      * Express
      */
-    protected declare  static express: Express;
+    declare protected static express: Express;
 
     /**
      * 回调

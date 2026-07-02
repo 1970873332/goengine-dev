@@ -1,6 +1,9 @@
 import ArrayAttribute from "@r/core/object/attribute/Array";
 import Vector2 from "@r/core/object/math/vector/Vector2";
-import BaseGeometry, { BaseGeometryAttribute, BaseGeometryConfig } from "@r/webgl/geometry/Base";
+import BaseGeometry, {
+    BaseGeometryAttribute,
+    BaseGeometryConfig,
+} from "@r/webgl/geometry/Base";
 import { BaseGLNodeEvent } from "@r/webgl/node/Base";
 
 /**
@@ -10,21 +13,24 @@ export default class TriangleGeometry extends BaseGeometry<IConfig, IEvent> {
     /**
      * 默认位置
      */
-    public static readonly position =
-        new ArrayAttribute(
-            new Float32Array([0.0, 0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0]),
-            3,
-        );
+    public static readonly position = new ArrayAttribute(
+        new Float32Array([0.0, 0.5, 0, -0.5, -0.5, 0, 0.5, -0.5, 0]),
+        3,
+    );
     /**
      * 默认uv
      */
-    public static readonly uv =
-        new ArrayAttribute(new Float32Array([0.5, 1.0, 0.0, 0.0, 1.0, 0.0]), 2);
+    public static readonly uv = new ArrayAttribute(
+        new Float32Array([0.5, 1.0, 0.0, 0.0, 1.0, 0.0]),
+        2,
+    );
 
     /**
      * 尺寸属性
      */
-    public size = Vector2.zero().bindCallback(this.restructurePosition.bind(this));
+    public size = Vector2.zero().bindCallback(
+        this.restructurePosition.bind(this),
+    );
 
     public attribute: BaseGeometryAttribute = {
         position: TriangleGeometry.position.clone(),
@@ -34,10 +40,7 @@ export default class TriangleGeometry extends BaseGeometry<IConfig, IEvent> {
     public setConfig(config: IConfig): void {
         super.setConfig(config);
 
-        const {
-            width = this.size.width,
-            height = this.size.height
-        } = config;
+        const { width = this.size.width, height = this.size.height } = config;
 
         this.size.set(width, height, true);
 
@@ -48,7 +51,7 @@ export default class TriangleGeometry extends BaseGeometry<IConfig, IEvent> {
         if (!this.attribute.position) return;
 
         const position: Float32Array<ArrayBuffer> =
-            TriangleGeometry.position.array,
+                TriangleGeometry.position.array,
             target: Float32Array<ArrayBuffer> = new Float32Array(
                 position.length,
             ),
@@ -82,9 +85,6 @@ interface IConfig extends BaseGeometryConfig {
     height?: number;
 }
 
-interface IEvent extends BaseGLNodeEvent { }
+interface IEvent extends BaseGLNodeEvent {}
 
-export {
-    IConfig as TriangleGeometryConfig
-};
-
+export { IConfig as TriangleGeometryConfig };

@@ -15,6 +15,6 @@ export default class Matter2D extends BasePhysicsNode<Body, IConfig, IEvent> {
 }
 
 interface IConfig
-    extends BasePhysicsNodeConfig, Variant.Omit<IBodyDefinition, "position"> { }
+    extends BasePhysicsNodeConfig, Variant.Omit<IBodyDefinition, "position"> {}
 
-interface IEvent extends BasePhysicsNodeEvent { }
+interface IEvent extends BasePhysicsNodeEvent {}

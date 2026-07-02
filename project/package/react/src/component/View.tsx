@@ -2,10 +2,7 @@ import { TaskComponentAny } from "@r/core/component/Task";
 import { EventState } from "@r/core/supplement/Event";
 import { Component, createRef, ReactNode, RefObject } from "react";
 import { Unsubscribe } from "redux";
-import {
-    DeviceStore,
-    DeviceStoreState,
-} from "../store/redux/preset/Device";
+import { DeviceStore, DeviceStoreState } from "../store/redux/preset/Device";
 import {
     LanguageStore,
     LanguageStoreState,
@@ -22,7 +19,7 @@ export default abstract class ViewComponent<
     /**
      * 任务类
      */
-    protected declare task: TaskComponentAny;
+    declare protected task: TaskComponentAny;
     /**
      * 预设属性
      */
@@ -59,11 +56,11 @@ export default abstract class ViewComponent<
     /**
      * 状态
      */
-    public declare state: Readonly<S>;
+    declare public state: Readonly<S>;
     /**
      * 属性
      */
-    public declare props: Readonly<P>;
+    declare public props: Readonly<P>;
 
     /**
      * 界面尺寸
@@ -99,16 +96,16 @@ export default abstract class ViewComponent<
     /**
      * 挂载入口类
      */
-    protected async mountMain(): Promise<void> { }
+    protected async mountMain(): Promise<void> {}
     /**
      * 销毁入口类
      */
-    protected destroy(): void { }
+    protected destroy(): void {}
     /**
      * 前置卸载
      * @param event
      */
-    protected beforeunload(event: BeforeUnloadEvent): void { }
+    protected beforeunload(event: BeforeUnloadEvent): void {}
     /**
      * 挂载
      */
@@ -162,11 +159,10 @@ interface IProps<T extends Record<Iteration, Slot | SlotOnlyProps> = {}> {
     slotProps?: Extract.Property<T, "props">;
 }
 
-interface ISlot extends Record<Iteration, Slot | SlotOnlyProps> { }
+interface ISlot extends Record<Iteration, Slot | SlotOnlyProps> {}
 
 export {
     IProps as ViewComponentProps,
     ISlot as ViewComponentSlot,
-    IState as ViewComponentState
+    IState as ViewComponentState,
 };
-

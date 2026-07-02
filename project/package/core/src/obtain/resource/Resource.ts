@@ -1,14 +1,11 @@
 /**
  * 资源组件
  */
-export class ResourceComponent<
-    T extends IJSON,
-    C extends ResourcePathConfig,
-> {
+export class ResourceComponent<T extends IJSON, C extends ResourcePathConfig> {
     /**
      * @param config 资源配置
      */
-    constructor(public config: C) { }
+    constructor(public config: C) {}
 
     /**
      * 获取资源路径
@@ -38,7 +35,7 @@ export abstract class ResourcePathConfig {
     /**
      * 资源配置
      */
-    public declare JSON: IJSON;
+    declare public JSON: IJSON;
     /**
      * 是否有默认文件夹
      */
@@ -46,7 +43,7 @@ export abstract class ResourcePathConfig {
     /**
      * 根路径
      */
-    public declare rootPath: string;
+    declare public rootPath: string;
     /**
      * 服务器路径
      */

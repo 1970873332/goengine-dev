@@ -41,4 +41,3 @@ type TConfig = {
 };
 
 export { TConfig as TypographyTextConfig, IProps as TypographyTextProps };
-

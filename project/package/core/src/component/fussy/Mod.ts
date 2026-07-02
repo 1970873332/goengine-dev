@@ -8,7 +8,10 @@ export default abstract class ModComponent<
     C extends IConfig,
     E extends IEvent,
 > extends TaskComponent<E> {
-    constructor(public readonly manager: M, config?: C) {
+    constructor(
+        public readonly manager: M,
+        config?: C,
+    ) {
         super();
 
         config && this.setConfig(config);
@@ -18,12 +21,11 @@ export default abstract class ModComponent<
      * 设置配置
      * @param config 配置
      */
-    protected setConfig(config: C): void { }
+    protected setConfig(config: C): void {}
 }
 
-interface IConfig { }
+interface IConfig {}
 
-interface IEvent extends TaskComponentEvent { }
+interface IEvent extends TaskComponentEvent {}
 
 export { IConfig as ModComponentConfig, IEvent as ModComponentEvent };
-

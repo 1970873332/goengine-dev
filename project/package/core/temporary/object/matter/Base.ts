@@ -1,5 +1,7 @@
 import { DocumentUtils } from "@/package/core/temporary/util/Document";
-import SceneComponent, { SceneComponentEvent } from "@r/core/component/draw/Scene";
+import SceneComponent, {
+    SceneComponentEvent,
+} from "@r/core/component/draw/Scene";
 import {
     Body,
     Composite,
@@ -18,7 +20,7 @@ import {
  * 基础matter场景
  */
 export default class BaseMatterMap extends SceneComponent<SceneComponentEvent> {
-    protected declare _render: Render;
+    declare protected _render: Render;
 
     constructor() {
         super(DocumentUtils.simulationCanvas);
@@ -117,12 +119,12 @@ export default class BaseMatterMap extends SceneComponent<SceneComponentEvent> {
     }
 
     public destroy(): void {
-        super.destroy();
-
         World.clear(this.world, false);
         Engine.clear(this.engine);
         Runner.stop(this.runner);
         Render.stop(this.render);
+
+        super.destroy();
     }
 }
 

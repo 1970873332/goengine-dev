@@ -9,20 +9,20 @@ export default class Mesh<
     G extends BaseGeometryAny,
     M extends BaseMaterialAny,
     C extends IConfig,
-    E extends {}
+    E extends {},
 > extends BaseGLNode<C, E> {
-
-    constructor(public geometry?: G, public material?: M, config?: C) {
+    constructor(
+        public geometry?: G,
+        public material?: M,
+        config?: C,
+    ) {
         super();
 
         config && this.setConfig(config);
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            geometry,
-            material,
-        } = target;
+        const { geometry, material } = target;
 
         Object.assign(this, { geometry, material });
 
@@ -30,9 +30,8 @@ export default class Mesh<
     }
 }
 
-interface IConfig extends BaseGLNodeConfig { }
+interface IConfig extends BaseGLNodeConfig {}
 
-type IAny = Mesh<any, any, any, any>;
+type IAny = Mesh<BaseGeometryAny, BaseMaterialAny, any, any>;
 
 export { IAny as MeshAny, IConfig as MeshConfig };
-

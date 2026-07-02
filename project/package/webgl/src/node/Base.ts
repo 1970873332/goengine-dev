@@ -16,17 +16,13 @@ export default abstract class BaseGLNode<
     public setConfig(config: C): void {
         super.setConfig(config);
 
-        const {
-            up
-        } = config;
+        const { up } = config;
 
         up && this.up.set(up.x, up.y, up.z, true);
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            up,
-        } = target;
+        const { up } = target;
 
         this.up.copy(up, true);
 
@@ -41,9 +37,12 @@ interface IConfig extends BaseNodeConfig {
     up?: VectorObject.Vector3;
 }
 
-interface IEvent extends BaseNodeEvent { }
+interface IEvent extends BaseNodeEvent {}
 
 type IAny = BaseGLNode<any, any>;
 
-export { IAny as BaseGLNodeAny, IConfig as BaseGLNodeConfig, IEvent as BaseGLNodeEvent };
-
+export {
+    IAny as BaseGLNodeAny,
+    IConfig as BaseGLNodeConfig,
+    IEvent as BaseGLNodeEvent,
+};

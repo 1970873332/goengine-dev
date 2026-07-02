@@ -324,6 +324,5 @@ type TConstructorConfig = IConstructorOptions & SessionUtilsConfig;
 
 export {
     TConstructorConfig as BrowserUtilsConstructorConfig,
-    IConstructorOptions as BrowserUtilsConstructorOptions
+    IConstructorOptions as BrowserUtilsConstructorOptions,
 };
-

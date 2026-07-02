@@ -59,7 +59,7 @@ export namespace Components {
          * 滚动器组
          */
         group?: Variant.Omit<GroupItem, "type">;
-    }
+    };
 
     export type ImageItem = Item & {
         /**
@@ -93,7 +93,7 @@ export namespace Components {
          * 是否自动播放
          */
         autoplay?: boolean;
-    }
+    };
 
     export type TextItem = Item & {
         /**
@@ -131,7 +131,14 @@ export namespace Components {
          * 委托组件
          */
         components: ComponentItem[];
-    }
+    };
 
-    export type ComponentItem = SceneItem | GroupItem | ScrollerItem | ImageItem | VideoItem | TextItem | EntrustItem;
+    export type ComponentItem =
+        | SceneItem
+        | GroupItem
+        | ScrollerItem
+        | ImageItem
+        | VideoItem
+        | TextItem
+        | EntrustItem;
 }

@@ -1,5 +1,9 @@
 import { Box } from "@mui/material";
-import ViewComponent, { ViewComponentProps, ViewComponentSlot, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentSlot,
+    ViewComponentState,
+} from "@r/react/component/View";
 import clsx from "clsx";
 import {
     ComponentPropsWithoutRef,
@@ -148,4 +152,3 @@ interface ISlot extends ViewComponentSlot {
 }
 
 export { IProps as VideoProps, ISlot as VideoSlot };
-

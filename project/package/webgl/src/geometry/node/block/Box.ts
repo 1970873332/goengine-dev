@@ -1,6 +1,9 @@
 import ArrayAttribute from "@r/core/object/attribute/Array";
 import Vector3 from "@r/core/object/math/vector/Vector3";
-import BaseGeometry, { BaseGeometryAttribute, BaseGeometryConfig } from "@r/webgl/geometry/Base";
+import BaseGeometry, {
+    BaseGeometryAttribute,
+    BaseGeometryConfig,
+} from "@r/webgl/geometry/Base";
 import { BaseGLNodeEvent } from "@r/webgl/node/Base";
 
 /**
@@ -10,72 +13,67 @@ export default class BoxGeometry extends BaseGeometry<IConfig, IEvent> {
     /**
      * 默认位置
      */
-    public static readonly position =
-        new ArrayAttribute(
-            new Float32Array([
-                -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
+    public static readonly position = new ArrayAttribute(
+        new Float32Array([
+            -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5, 0.5, -0.5, 0.5, 0.5,
 
-                0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5,
-                -0.5,
+            0.5, -0.5, -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5,
 
-                -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5,
+            -0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, 0.5, -0.5, -0.5, 0.5, -0.5,
 
-                -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5,
-                0.5,
+            -0.5, -0.5, -0.5, 0.5, -0.5, -0.5, 0.5, -0.5, 0.5, -0.5, -0.5, 0.5,
 
-                0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5,
+            0.5, -0.5, 0.5, 0.5, -0.5, -0.5, 0.5, 0.5, -0.5, 0.5, 0.5, 0.5,
 
-                -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5,
-                -0.5,
-            ]),
-            3,
-        );
+            -0.5, -0.5, -0.5, -0.5, -0.5, 0.5, -0.5, 0.5, 0.5, -0.5, 0.5, -0.5,
+        ]),
+        3,
+    );
     /**
      * 默认uv
      */
-    public static readonly uv =
-        new ArrayAttribute(
-            new Float32Array([
-                0, 0, 1, 0, 1, 1, 0, 1,
+    public static readonly uv = new ArrayAttribute(
+        new Float32Array([
+            0, 0, 1, 0, 1, 1, 0, 1,
 
-                0, 0, 1, 0, 1, 1, 0, 1,
+            0, 0, 1, 0, 1, 1, 0, 1,
 
-                0, 0, 1, 0, 1, 1, 0, 1,
+            0, 0, 1, 0, 1, 1, 0, 1,
 
-                0, 0, 1, 0, 1, 1, 0, 1,
+            0, 0, 1, 0, 1, 1, 0, 1,
 
-                0, 0, 1, 0, 1, 1, 0, 1,
+            0, 0, 1, 0, 1, 1, 0, 1,
 
-                0, 0, 1, 0, 1, 1, 0, 1,
-            ]),
-            2,
-        );
+            0, 0, 1, 0, 1, 1, 0, 1,
+        ]),
+        2,
+    );
     /**
      * 默认顶点索引
      */
-    public static readonly index =
-        new ArrayAttribute(
-            new Uint16Array([
-                0, 1, 2, 0, 2, 3,
+    public static readonly index = new ArrayAttribute(
+        new Uint16Array([
+            0, 1, 2, 0, 2, 3,
 
-                4, 5, 6, 4, 6, 7,
+            4, 5, 6, 4, 6, 7,
 
-                8, 9, 10, 8, 10, 11,
+            8, 9, 10, 8, 10, 11,
 
-                12, 13, 14, 12, 14, 15,
+            12, 13, 14, 12, 14, 15,
 
-                16, 17, 18, 16, 18, 19,
+            16, 17, 18, 16, 18, 19,
 
-                20, 21, 22, 20, 22, 23,
-            ]),
-            3,
-        );
-
+            20, 21, 22, 20, 22, 23,
+        ]),
+        3,
+    );
 
     /**
      * 尺寸属性
      */
-    public size = Vector3.zero().bindCallback(this.restructurePosition.bind(this));
+    public size = Vector3.zero().bindCallback(
+        this.restructurePosition.bind(this),
+    );
 
     public attribute: BaseGeometryAttribute = {
         position: BoxGeometry.position.clone(),
@@ -138,9 +136,6 @@ interface IConfig extends BaseGeometryConfig {
     depth?: number;
 }
 
-interface IEvent extends BaseGLNodeEvent { }
-
-
+interface IEvent extends BaseGLNodeEvent {}
 
 export { IConfig as BoxGeometryConfig };
-

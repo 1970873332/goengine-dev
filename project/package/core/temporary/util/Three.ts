@@ -21,7 +21,6 @@ export const TEXTURE_LOADER: TextureLoader = new TextureLoader();
  * Three工具类
  */
 export abstract class ThreeUtils {
-
     /**
      * 场景坐标转屏幕坐标
      * @param position

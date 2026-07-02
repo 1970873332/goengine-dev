@@ -34,20 +34,16 @@ export default class CacheShader extends MapCache<ShaderStateAny> {
     protected storage(type: GLenum, id: string, char: string): ShaderStateAny {
         if (this.has(id)) return this.get(id)!;
         const base: string = (() => {
-            switch (type) {
-                case this.gl.VERTEX_SHADER:
-                    return BASE_VERT;
-                case this.gl.FRAGMENT_SHADER:
-                    return BASE_FRAG;
-                default:
-                    throw new Error(`未知的着色器类型: ${type}`);
-            }
-        })(),
-            shader = new ShaderState(
-                type,
-                `${base}\n${char}`.trim(),
-                id,
-            )
+                switch (type) {
+                    case this.gl.VERTEX_SHADER:
+                        return BASE_VERT;
+                    case this.gl.FRAGMENT_SHADER:
+                        return BASE_FRAG;
+                    default:
+                        throw new Error(`未知的着色器类型: ${type}`);
+                }
+            })(),
+            shader = new ShaderState(type, `${base}\n${char}`.trim(), id)
                 .trust()
                 .compiled(this.gl);
         shader.complete && this.set(id, shader);

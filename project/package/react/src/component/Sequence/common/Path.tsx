@@ -1,5 +1,8 @@
 import { Stack, StackProps } from "@mui/material";
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
 import clsx from "clsx";
 import { ReactNode } from "react";
 
@@ -50,7 +53,7 @@ export default class PathSequence extends ViewComponent<IProps, IState> {
                 src={`${this.mergerProps.path}${this.imageName(index)}`}
                 className={clsx(
                     (index !== this.state.current || !this.state.visible) &&
-                    "hidden",
+                        "hidden",
                     "max-h-full",
                 )}
             />

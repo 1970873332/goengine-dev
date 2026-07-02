@@ -1,4 +1,3 @@
-
 /**
  * 字符串工具类
  */
@@ -13,14 +12,11 @@ export abstract class StringUtils {
     }
     /**
      * 转换为布尔值
-     * @param value 
-     * @param custom 
-     * @returns 
+     * @param value
+     * @param custom
+     * @returns
      */
-    public static toBoolean(
-        value: string,
-        custom?: string[],
-    ): boolean {
+    public static toBoolean(value: string, custom?: string[]): boolean {
         switch (value.toLowerCase()) {
             case "1":
             case "true":
@@ -42,15 +38,15 @@ export abstract class StringUtils {
     }
     /**
      * 生成uuid
-     * @returns 
+     * @returns
      */
     public static generateUUID(): string {
         return crypto.randomUUID
             ? crypto.randomUUID()
             : "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-                const r = (Math.random() * 16) | 0;
-                const v = c === "x" ? r : (r & 0x3) | 0x8;
-                return v.toString(16);
-            });
+                  const r = (Math.random() * 16) | 0;
+                  const v = c === "x" ? r : (r & 0x3) | 0x8;
+                  return v.toString(16);
+              });
     }
 }

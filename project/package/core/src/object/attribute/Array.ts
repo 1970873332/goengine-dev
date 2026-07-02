@@ -5,10 +5,7 @@ import DuplicatableComponent from "@r/core/component/fussy/Duplicatable";
  */
 export default class ArrayAttribute<
     T extends TSource,
-> extends DuplicatableComponent<
-    Func.CallBack<ArrayAttribute<T>>,
-    {}
-> {
+> extends DuplicatableComponent<Func.CallBack<ArrayAttribute<T>>, {}> {
     /**
      * @param array 数组
      * @param size 尺寸
@@ -32,14 +29,11 @@ export default class ArrayAttribute<
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            size,
-            array
-        } = target;
+        const { size, array } = target;
 
         Object.assign(this, {
             size,
-            array
+            array,
         });
 
         !silence && this.trigger();

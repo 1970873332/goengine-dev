@@ -7,28 +7,21 @@ import Value from "../attribute/Value";
  */
 export default abstract class Vector<
     T extends Iteration[],
-    B extends Vector<T, B>
+    B extends Vector<T, B>,
 > extends DuplicatableComponent<Func.CallBack<B>, {}> {
-
     constructor(x?: Poly.resolveFunc<number>, y?: Poly.resolveFunc<number>) {
         super();
         this.reckSilendSetter(this.rx, x);
         this.reckSilendSetter(this.ry, y);
     }
 
-    public readonly rx = new Value<number>(
-        0,
-        {
-            set: (nv) => this.safety(nv)
-        }
-    ).bindCallback(this.trigger.bind(this));
+    public readonly rx = new Value<number>(0, {
+        set: (nv) => this.safety(nv),
+    }).bindCallback(this.trigger.bind(this));
 
-    public readonly ry = new Value<number>(
-        0,
-        {
-            set: (nv) => this.safety(nv)
-        }
-    ).bindCallback(this.trigger.bind(this));
+    public readonly ry = new Value<number>(0, {
+        set: (nv) => this.safety(nv),
+    }).bindCallback(this.trigger.bind(this));
 
     public get x(): number {
         return this.rx.value;
@@ -65,16 +58,16 @@ export default abstract class Vector<
 
     /**
      * 设置X
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public setX(v: number): void {
         this.x = v;
     }
     /**
      * 设置Y
-     * @param v 
-     * @returns 
+     * @param v
+     * @returns
      */
     public setY(v: number): void {
         this.y = v;
@@ -140,7 +133,7 @@ export default abstract class Vector<
     }
     /**
      * 判断是否有效
-     * @returns 
+     * @returns
      */
     public valid(): boolean {
         return !!this.x && !!this.y;

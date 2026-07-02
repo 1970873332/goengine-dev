@@ -53,7 +53,7 @@ const EMaping = {
 
 export default class FormData<M extends TMap = TMap> extends Value<
     TConfig<M>
-> { }
+> {}
 
 interface IConfig<M extends TMap> {
     /**
@@ -90,11 +90,7 @@ interface IConfig<M extends TMap> {
     format?: (value: IConfig<M>["iv"]) => IConfig<M>["iv"];
 }
 
-interface INode<
-    V,
-    P extends {},
-    L extends any[] = [],
-> {
+interface INode<V, P extends {}, L extends any[] = []> {
     /**
      * 输入
      */
@@ -137,5 +133,8 @@ type TConfig<M extends TMap = TMap> = {
 
 type IAny = INode<any, any>;
 
-export { TConfig as FormDataConfig, EMaping as FormDataMaping, IAny as NodeAny };
-
+export {
+    TConfig as FormDataConfig,
+    EMaping as FormDataMaping,
+    IAny as NodeAny,
+};

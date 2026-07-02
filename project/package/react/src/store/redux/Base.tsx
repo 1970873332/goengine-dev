@@ -3,10 +3,7 @@ import { Store, legacy_createStore } from "redux";
 /**
  * 基础store
  */
-export default class BaseStore<
-    S extends {},
-    T extends {},
-> {
+export default class BaseStore<S extends {}, T extends {}> {
     /**
      * 初始化
      * @returns
@@ -27,7 +24,7 @@ export default class BaseStore<
     /**
      * 初始状态
      */
-    protected declare state: S;
+    declare protected state: S;
 
     /**
      * 代办
@@ -40,10 +37,7 @@ export default class BaseStore<
     }
 }
 
-interface IAction<
-    T extends Record<string, any>,
-    K extends keyof T = keyof T,
-> {
+interface IAction<T extends Record<string, any>, K extends keyof T = keyof T> {
     type: K;
     data: T[K];
     callback?: (data: T[K]) => void;
@@ -53,5 +47,8 @@ type IAny = BaseStore<any, any>;
 
 type IStoreAny = Store<any, any>;
 
-export { IAction as BaseStoreAction, IAny as BaseStoreAny, IStoreAny as StoreAny };
-
+export {
+    IAction as BaseStoreAction,
+    IAny as BaseStoreAny,
+    IStoreAny as StoreAny,
+};

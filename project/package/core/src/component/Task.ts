@@ -9,7 +9,9 @@ export default abstract class TaskComponent<
     /**
      * 动画帧id
      */
-    protected animationID: number = requestAnimationFrame(this.implement.bind(this));
+    protected animationID: number = requestAnimationFrame(
+        this.implement.bind(this),
+    );
     /**
      * nextTick
      */
@@ -22,7 +24,7 @@ export default abstract class TaskComponent<
         yield this.main();
         yield this.init();
         yield this.addEvents();
-        yield new Promise(resolve => {
+        yield new Promise((resolve) => {
             setTimeout(async () => {
                 await this.applyScript();
                 this.ready();
@@ -46,23 +48,23 @@ export default abstract class TaskComponent<
     /**
      * 入口函数
      */
-    protected main(): void { }
+    protected main(): void {}
     /**
      * 初始化
      */
-    protected init(): void { }
+    protected init(): void {}
     /**
      * 事件处理
      */
-    protected addEvents(): void { }
+    protected addEvents(): void {}
     /**
      * 后续脚本
      */
-    protected async applyScript(): Promise<void> { }
+    protected async applyScript(): Promise<void> {}
     /**
      * 准备就绪
      */
-    protected ready(): void { }
+    protected ready(): void {}
     /**
      * 更新
      * @param delta
@@ -78,9 +80,8 @@ export default abstract class TaskComponent<
     }
 }
 
-interface IEvent { }
+interface IEvent {}
 
 type IAny = TaskComponent<any>;
 
 export { IAny as TaskComponentAny, IEvent as TaskComponentEvent };
-

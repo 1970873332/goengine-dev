@@ -13,11 +13,7 @@ export abstract class ArrayUtils {
      */
     public static traverse<T extends IItem<T>>(
         array: TGroup<T>,
-        callback: (
-            value: T,
-            index: number,
-            array: TGroup<T>,
-        ) => boolean | void,
+        callback: (value: T, index: number, array: TGroup<T>) => boolean | void,
     ): void {
         const list: T[] = this.normalize(array);
         for (let index = 0; index < list.length; index++) {
@@ -38,11 +34,7 @@ export abstract class ArrayUtils {
      */
     public static traverseFind<T extends IItem<T>>(
         array: TGroup<T>,
-        filter: (
-            value: T,
-            index: number,
-            array: TGroup<T>,
-        ) => boolean,
+        filter: (value: T, index: number, array: TGroup<T>) => boolean,
     ): T | undefined {
         const list: T[] = this.normalize(array);
         for (let index = 0; index < list.length; index++) {
@@ -65,11 +57,7 @@ export abstract class ArrayUtils {
      */
     public static traverseFindAll<T extends IItem<T>>(
         array: TGroup<T>,
-        filter: (
-            value: T,
-            index: number,
-            array: TGroup<T>,
-        ) => boolean,
+        filter: (value: T, index: number, array: TGroup<T>) => boolean,
     ): T[] {
         const results: T[] = [],
             list: T[] = this.normalize(array);
@@ -91,9 +79,7 @@ export abstract class ArrayUtils {
      * @param collection 集合
      * @returns
      */
-    public static normalize<T>(
-        collection?: TGroup<T>
-    ): T[] {
+    public static normalize<T>(collection?: TGroup<T>): T[] {
         if (!collection) return [];
         const result: T[] = (() => {
             // 数组直接返回
@@ -108,16 +94,14 @@ export abstract class ArrayUtils {
                 return Object.values(collection as Record<Iteration, T>);
             return [];
         })();
-        return result
+        return result;
     }
     /**
      * 扁平化
      * @param array 数组
      * @returns
      */
-    public static expand<T extends IItem<T>>(
-        array: TGroup<T>,
-    ): T[] {
+    public static expand<T extends IItem<T>>(array: TGroup<T>): T[] {
         const list: T[] = [];
         this.traverse(array, (item) => {
             list.push(item);

@@ -17,12 +17,9 @@ export default class PerspectiveCamera extends Camera<IConfig, IEvent> {
     /**
      * 配置
      */
-    public readonly config = new Vector4(
-        35,
-        1,
-        0.1,
-        1000,
-    ).bindCallback(this.updateProjectionMatrix.bind(this));
+    public readonly config = new Vector4(35, 1, 0.1, 1000).bindCallback(
+        this.updateProjectionMatrix.bind(this),
+    );
 
     public setConfig(config: IConfig): void {
         super.setConfig(config);
@@ -78,9 +75,7 @@ export default class PerspectiveCamera extends Camera<IConfig, IEvent> {
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            config
-        } = target;
+        const { config } = target;
 
         this.config.copy(config, true);
 
@@ -107,7 +102,6 @@ interface IConfig extends CameraConfig {
     far?: number;
 }
 
-interface IEvent extends CameraEvent { }
+interface IEvent extends CameraEvent {}
 
 export { IConfig as IPerspectiveCameraConfig };
-

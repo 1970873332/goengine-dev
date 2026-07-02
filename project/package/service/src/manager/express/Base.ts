@@ -7,7 +7,7 @@ export default abstract class BaseExpressManager {
     /**
      * 应用
      */
-    protected declare  static app: Express;
+    declare protected static app: Express;
 
     /**
      * 获取

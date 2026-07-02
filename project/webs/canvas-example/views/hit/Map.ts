@@ -11,7 +11,6 @@ import Interaction from "@r/web/control/Interaction";
  * 命中地图
  */
 export default class HitMap extends CTXMap {
-
     constructor(canvas: HTMLCanvasElement) {
         super(canvas);
     }
@@ -34,28 +33,41 @@ export default class HitMap extends CTXMap {
         rotation: Euler.fromZ(Math.PI / 4),
         position: new Vector3(100, 100),
         style: {
-            fillStyle: "red"
-        }
+            fillStyle: "red",
+        },
     });
     /**
      * 边框
      */
-    private border = new Rect({ style: { lineWidth: 2, strokeStyle: "white" } });
+    private border = new Rect({
+        style: { lineWidth: 2, strokeStyle: "white" },
+    });
     /**
      * 命中事件状态
      */
-    private hitEventState = new EventState(this.hitMod, "active", this.handleHit.bind(this));
+    private hitEventState = new EventState(
+        this.hitMod,
+        "active",
+        this.handleHit.bind(this),
+    );
 
     /**
      * 处理命中
      */
-    private handleHit({ detail: { type, node, offset } }: CustomEvent<HitModNode>): void {
+    private handleHit({
+        detail: { type, node, offset },
+    }: CustomEvent<HitModNode>): void {
         switch (type) {
             case "move":
                 if (node) {
-                    this.border.setConfig({ visible: true, size: node.size, position: node.position, rotation: node.rotation, scale: node.scale });
-                }
-                else this.border.visible = false;
+                    this.border.setConfig({
+                        visible: true,
+                        size: node.size,
+                        position: node.position,
+                        rotation: node.rotation,
+                        scale: node.scale,
+                    });
+                } else this.border.visible = false;
                 break;
         }
     }
@@ -65,9 +77,7 @@ export default class HitMap extends CTXMap {
 
         const {
             hitEventState,
-            hitMod: {
-                moveNodes
-            }
+            hitMod: { moveNodes },
         } = this;
 
         // 添加移动节点监听
@@ -81,11 +91,19 @@ export default class HitMap extends CTXMap {
     }
 
     public destroy(): void {
-        super.destroy();
-
         this.hitEventState.break();
 
         this.hitMod.destroy();
         this.interaction.destroy();
+
+        Object.assign(this, {
+            hitMod: void 0,
+            rect: void 0,
+            border: void 0,
+            interaction: void 0,
+            hitEventState: void 0,
+        });
+
+        super.destroy();
     }
 }

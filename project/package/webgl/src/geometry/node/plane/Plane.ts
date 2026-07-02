@@ -1,7 +1,10 @@
 import ArrayAttribute from "@r/core/object/attribute/Array";
 import Vector2 from "@r/core/object/math/vector/Vector2";
 import Vector4 from "@r/core/object/math/vector/Vector4";
-import BaseGeometry, { BaseGeometryAttribute, BaseGeometryConfig } from "@r/webgl/geometry/Base";
+import BaseGeometry, {
+    BaseGeometryAttribute,
+    BaseGeometryConfig,
+} from "@r/webgl/geometry/Base";
 import { BaseGLNodeEvent } from "@r/webgl/node/Base";
 
 /**
@@ -11,26 +14,33 @@ export default class PlaneGeometry extends BaseGeometry<IConfig, IEvent> {
     /**
      * 默认位置
      */
-    public static readonly position =
-        new ArrayAttribute(
-            new Float32Array([
-                -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0,
-            ]),
-            3,
-        );
+    public static readonly position = new ArrayAttribute(
+        new Float32Array([
+            -0.5, -0.5, 0, 0.5, -0.5, 0, 0.5, 0.5, 0, -0.5, 0.5, 0,
+        ]),
+        3,
+    );
     /**
      * 默认uv
      */
-    public static readonly uv = new ArrayAttribute(new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]), 2);
+    public static readonly uv = new ArrayAttribute(
+        new Float32Array([0, 0, 1, 0, 1, 1, 0, 1]),
+        2,
+    );
     /**
      * 默认顶点索引
      */
-    public static readonly index = new ArrayAttribute(new Uint16Array([0, 1, 2, 0, 2, 3]), 3);
+    public static readonly index = new ArrayAttribute(
+        new Uint16Array([0, 1, 2, 0, 2, 3]),
+        3,
+    );
 
     /**
      * 尺寸属性
      */
-    public readonly size = Vector2.zero().bindCallback(this.restructurePosition.bind(this));
+    public readonly size = Vector2.zero().bindCallback(
+        this.restructurePosition.bind(this),
+    );
 
     public attribute: BaseGeometryAttribute = {
         position: PlaneGeometry.position.clone(),
@@ -42,10 +52,7 @@ export default class PlaneGeometry extends BaseGeometry<IConfig, IEvent> {
     public setConfig(config: IConfig): void {
         super.setConfig(config);
 
-        const {
-            width = this.size.width,
-            height = this.size.height
-        } = config;
+        const { width = this.size.width, height = this.size.height } = config;
 
         this.size.set(width, height, true);
 
@@ -55,7 +62,7 @@ export default class PlaneGeometry extends BaseGeometry<IConfig, IEvent> {
     public restructurePosition(): void {
         if (!this.attribute.position) return;
         const position: Float32Array<ArrayBuffer> =
-            PlaneGeometry.position.array,
+                PlaneGeometry.position.array,
             target: Float32Array<ArrayBuffer> = new Float32Array(
                 position.length,
             ),
@@ -108,7 +115,6 @@ interface IConfig extends BaseGeometryConfig {
     height?: number;
 }
 
-interface IEvent extends BaseGLNodeEvent { }
+interface IEvent extends BaseGLNodeEvent {}
 
 export { IConfig as PlaneGeometryConfig };
-

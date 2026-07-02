@@ -9,7 +9,7 @@ export default class WSServerManager
     extends BaseServerManager
     implements HTTPServerManager
 {
-    protected declare  static app?: WebSocketServer;
+    declare protected static app?: WebSocketServer;
 
     public static obtain(
         ...args: Parameters<typeof WSServerManager.create>

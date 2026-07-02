@@ -11,9 +11,7 @@ import BaseThreeMap, { BaseThreeMapEvent } from "./Base";
 /**
  * three天空场景
  */
-export default class SkyThreeMap<
-    E extends IEvent,
-> extends BaseThreeMap<E> {
+export default class SkyThreeMap<E extends IEvent> extends BaseThreeMap<E> {
     public camera: PerspectiveCamera = new PerspectiveCamera(
         75,
         this.aspect,
@@ -112,4 +110,4 @@ export class SunConfig {
     }
 }
 
-interface IEvent extends BaseThreeMapEvent { }
+interface IEvent extends BaseThreeMapEvent {}

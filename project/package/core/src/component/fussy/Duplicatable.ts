@@ -41,7 +41,7 @@ export default abstract class DuplicatableComponent<
         return {
             uuid: this.uuid,
             type: this.constructor.name,
-        }
+        };
     }
     /**
      * 转换为字符串
@@ -61,4 +61,3 @@ interface ISaveJSON extends Partial<Pick<IAny, "uuid">> {
 type IAny = DuplicatableComponent<any, any>;
 
 export { IAny as DuplicatableComponentAny, ISaveJSON as DuplicatableSaveJSON };
-

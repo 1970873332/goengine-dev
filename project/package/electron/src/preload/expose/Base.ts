@@ -1,4 +1,14 @@
-import { AppIPCMaping, BrowserIPCMaping, IPCFileDialogMaping, IPCFileMaping, IPCSessionMaping, IPCShellMaping, IPCSocksMaping, WebViewIPCMaping, WindowIPCMaping } from "@r/electron/ipc/Maps";
+import {
+    AppIPCMaping,
+    BrowserIPCMaping,
+    IPCFileDialogMaping,
+    IPCFileMaping,
+    IPCSessionMaping,
+    IPCShellMaping,
+    IPCSocksMaping,
+    WebViewIPCMaping,
+    WindowIPCMaping,
+} from "@r/electron/ipc/Maps";
 import { AppIPC } from "@r/electron/ipc/util/App";
 import { BrowserIPC } from "@r/electron/ipc/util/Browser";
 import { FileIPC } from "@r/electron/ipc/util/File";
@@ -9,7 +19,6 @@ import { SocksIPC } from "@r/electron/ipc/util/Socks";
 import { WebViewIPC } from "@r/electron/ipc/util/WebView";
 import { WindowIPC } from "@r/electron/ipc/util/Window";
 import { ipcRenderer, IpcRendererEvent } from "electron";
-
 
 /**
  * 调用
@@ -25,11 +34,11 @@ function invoke(name: string, ...Rest: any[]): any {
  * 预加载
  */
 export class BaseExpose {
-    protected declare  static instance: BaseExpose;
+    declare protected static instance: BaseExpose;
     public static obtainInstance(): BaseExpose {
         return (this.instance ??= new this());
     }
-    protected constructor() { }
+    protected constructor() {}
 
     /**
      * common
@@ -73,9 +82,8 @@ export class BaseExpose {
      * 获取路径
      * @returns
      */
-    public getPath: TFuncToPromise<typeof AppIPC.getPath> = (
-        ...args: any[]
-    ) => invoke(AppIPCMaping.getPath, ...args);
+    public getPath: TFuncToPromise<typeof AppIPC.getPath> = (...args: any[]) =>
+        invoke(AppIPCMaping.getPath, ...args);
     /**
      * 获取所有路径
      * @returns
@@ -110,8 +118,9 @@ export class BaseExpose {
      * 选择文件夹
      * @returns
      */
-    public showOpenDir: TFuncToPromise<typeof FileDialogIPC.showFileOpenDir> =
-        (...args: any[]) => invoke(IPCFileDialogMaping.openDir, ...args);
+    public showOpenDir: TFuncToPromise<typeof FileDialogIPC.showFileOpenDir> = (
+        ...args: any[]
+    ) => invoke(IPCFileDialogMaping.openDir, ...args);
     /**
      * 保存文件
      * @returns
@@ -132,9 +141,8 @@ export class BaseExpose {
      * 获取文件夹结构
      * @returns
      */
-    public readdir: TFuncToPromise<typeof FileIPC.readdir> = (
-        ...args: any[]
-    ) => invoke(IPCFileMaping.readdir, ...args);
+    public readdir: TFuncToPromise<typeof FileIPC.readdir> = (...args: any[]) =>
+        invoke(IPCFileMaping.readdir, ...args);
     /**
      * 是否是文件
      * @returns
@@ -209,16 +217,14 @@ export class BaseExpose {
      * 应用窗口状态
      * @returns
      */
-    public applyWindowState: TFuncToPromise<
-        typeof WindowIPC.applyWindowState
-    > = (...args: any[]) => invoke(WindowIPCMaping.applyState, ...args);
+    public applyWindowState: TFuncToPromise<typeof WindowIPC.applyWindowState> =
+        (...args: any[]) => invoke(WindowIPCMaping.applyState, ...args);
     /**
      * 获取屏幕尺寸
      * @returns
      */
-    public obtainScreenSize: TFuncToPromise<
-        typeof WindowIPC.obtainScreenSize
-    > = (...args: any[]) => invoke(WindowIPCMaping.obtainScreenSize, ...args);
+    public obtainScreenSize: TFuncToPromise<typeof WindowIPC.obtainScreenSize> =
+        (...args: any[]) => invoke(WindowIPCMaping.obtainScreenSize, ...args);
 
     //#endregion
 
@@ -271,7 +277,7 @@ export class BaseExpose {
     public obtainFocusedTarget: TFuncToPromise<
         typeof BrowserIPC.obtainFocusedTarget
     > = (...args: any[]) =>
-            invoke(BrowserIPCMaping.obtainFocusedTarget, ...args);
+        invoke(BrowserIPCMaping.obtainFocusedTarget, ...args);
 
     //#endregion
 
@@ -323,7 +329,7 @@ export class BaseExpose {
     public specifyWebViewBackgroundColor: TFuncToPromise<
         typeof WebViewIPC.specifyBackgroundColor
     > = (...args: any[]) =>
-            invoke(WebViewIPCMaping.specifyBackgroundColor, ...args);
+        invoke(WebViewIPCMaping.specifyBackgroundColor, ...args);
     /**
      * 清除网络视图缓存
      * @returns
@@ -335,9 +341,8 @@ export class BaseExpose {
      * 清除网络视图存储
      * @returns
      */
-    public clearWebViewStorage: TFuncToPromise<
-        typeof WebViewIPC.clearStorage
-    > = (...args: any[]) => invoke(WebViewIPCMaping.clearStorage, ...args);
+    public clearWebViewStorage: TFuncToPromise<typeof WebViewIPC.clearStorage> =
+        (...args: any[]) => invoke(WebViewIPCMaping.clearStorage, ...args);
     /**
      * 网络视图截图
      * @returns
@@ -349,9 +354,8 @@ export class BaseExpose {
      * 打开网络视图开发者工具
      * @returns
      */
-    public openWebViewDevTools: TFuncToPromise<
-        typeof WebViewIPC.openDevTools
-    > = (...args: any[]) => invoke(WebViewIPCMaping.openDevTools, ...args);
+    public openWebViewDevTools: TFuncToPromise<typeof WebViewIPC.openDevTools> =
+        (...args: any[]) => invoke(WebViewIPCMaping.openDevTools, ...args);
     /**
      * 执行网络视图js
      * @returns
@@ -399,9 +403,8 @@ export class BaseExpose {
      * 获取网络视图状态
      * @returns
      */
-    public getWebViewReadyState: TFuncToPromise<
-        typeof WebViewIPC.readyState
-    > = (...args: any[]) => invoke(WebViewIPCMaping.readyState, ...args);
+    public getWebViewReadyState: TFuncToPromise<typeof WebViewIPC.readyState> =
+        (...args: any[]) => invoke(WebViewIPCMaping.readyState, ...args);
     /**
      * 获取所有网络视图
      * @returns

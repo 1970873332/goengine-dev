@@ -31,73 +31,67 @@ export abstract class ResourceUtils {
     }
     /**
      * 加载图片
-     * @param img 
-     * @returns 
+     * @param img
+     * @returns
      */
-    public static async loadImg(img: HTMLImageElement): Promise<VectorObject.Vector2Size> {
+    public static async loadImg(
+        img: HTMLImageElement,
+    ): Promise<VectorObject.Vector2Size> {
         return new Promise((resolve, reject) => {
             img.onload = () => {
-                const {
-                    width,
-                    height
-                } = img.getBoundingClientRect();
+                const { width, height } = img.getBoundingClientRect();
 
                 resolve({ width, height });
-            }
+            };
             img.onerror = () => {
                 reject(new Error(`Failed to load img: ${img.src}`));
-            }
+            };
         });
     }
     /**
      * 加载视频
-     * @param video 
-     * @returns 
+     * @param video
+     * @returns
      */
-    public static async loadVideo(video: HTMLVideoElement): Promise<VectorObject.Vector2Size> {
+    public static async loadVideo(
+        video: HTMLVideoElement,
+    ): Promise<VectorObject.Vector2Size> {
         return new Promise((resolve, reject) => {
             video.onloadeddata = () => {
-                const {
-                    width,
-                    height
-                } = video.getBoundingClientRect();
+                const { width, height } = video.getBoundingClientRect();
 
                 resolve({ width, height });
-            }
+            };
 
             video.oncanplay = () => {
                 video.play();
-            }
+            };
 
             video.onerror = () => {
                 reject(new Error(`Failed to load video: ${video.src}`));
-            }
+            };
         });
     }
     /**
      * 更新尺寸
-     * @param element 
-     * @param config 
-     * @returns 
+     * @param element
+     * @param config
+     * @returns
      */
-    public static updateSize(element: HTMLImageElement | HTMLVideoElement, config: ISizeConfig): VectorObject.Vector2Size {
-        const
-            {
-                mode,
-                size
-            } = config,
-            {
-                width = 0,
-                height = 0
-            } = size ?? element;
+    public static updateSize(
+        element: HTMLImageElement | HTMLVideoElement,
+        config: ISizeConfig,
+    ): VectorObject.Vector2Size {
+        const { mode, size } = config,
+            { width = 0, height = 0 } = size ?? element;
 
-        let w: number = 0, h: number = 0;
+        let w: number = 0,
+            h: number = 0;
 
         if (element instanceof HTMLImageElement) {
             w = element.naturalWidth;
             h = element.naturalHeight;
-        }
-        else if (element instanceof HTMLVideoElement) {
+        } else if (element instanceof HTMLVideoElement) {
             w = element.videoWidth;
             h = element.videoHeight;
         }
@@ -111,8 +105,7 @@ export abstract class ResourceUtils {
                 if (!width) {
                     w = w * (height / h);
                     h = height;
-                }
-                else if (!height) {
+                } else if (!height) {
                     h = h * (width / w);
                     w = width;
                 }
@@ -125,16 +118,23 @@ export abstract class ResourceUtils {
     }
     /**
      * 生成元素
-     * @param param0 
+     * @param param0
      */
-    public static generateElement({ src, type, mode, size }: SourceConfig, callback?: (size: VectorObject.Vector2Size) => void) {
+    public static generateElement(
+        { src, type, mode, size, callback: sourceCallback }: SourceConfig,
+        callback?: (size: VectorObject.Vector2Size) => void,
+    ) {
         switch (type) {
             case "img":
                 const imgElement = document.createElement("img");
                 imgElement.src = src;
                 ResourceUtils.loadImg(imgElement).then(() => {
-                    const result = ResourceUtils.updateSize(imgElement, { mode, size });
+                    const result = ResourceUtils.updateSize(imgElement, {
+                        mode,
+                        size,
+                    });
                     callback?.(result);
+                    sourceCallback?.(imgElement);
                 });
                 return imgElement;
             case "video":
@@ -143,8 +143,12 @@ export abstract class ResourceUtils {
                 videoElement.muted = true;
                 videoElement.autoplay = true;
                 ResourceUtils.loadVideo(videoElement).then(() => {
-                    const result = ResourceUtils.updateSize(videoElement, { mode, size });
+                    const result = ResourceUtils.updateSize(videoElement, {
+                        mode,
+                        size,
+                    });
                     callback?.(result);
+                    sourceCallback?.(videoElement);
                 });
                 return videoElement;
         }
@@ -162,7 +166,9 @@ interface ISizeConfig {
     size?: Partial<VectorObject.Vector2Size>;
 }
 
-export interface SourceConfig extends ISizeConfig {
+export interface SourceConfig<
+    T extends keyof SourceMap = keyof SourceMap,
+> extends ISizeConfig {
     /**
      * 地址
      */
@@ -170,9 +176,18 @@ export interface SourceConfig extends ISizeConfig {
     /**
      * 类型
      */
-    type: SourceMode;
+    type: T;
+    /**
+     * 回调
+     * @param v
+     * @returns
+     */
+    callback?: (v: SourceMap[T]) => void;
 }
 
-export type SourceMode = "img" | "video";
+export interface SourceMap {
+    img: HTMLImageElement;
+    video: HTMLVideoElement;
+}
 
 export type SizeMode = "auto" | "cover";

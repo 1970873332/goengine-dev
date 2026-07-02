@@ -1,19 +1,21 @@
 import { HitModAny, HitModEvent, HitModNode } from "@r/canvas/mod/Hit";
 import SlideMod, { SlideModConfig } from "@r/canvas/mod/Slide";
 import { EventState } from "@r/core/supplement/Event";
-import Clan, { ClanConfig, ClanEvent } from "../mutation/Clan";
+import Clan, { ClanConfig, ClanEvent } from "../advanced/Clan";
 
 /**
  * 滚动
  */
-export default class Scroll extends Clan<IConfig, IEvent> {
-
+export default class Scroll extends Clan<IConfig, ClanEvent> {
     /**
      * 滚动
      * @param config 配置
      * @param hitMod 命中模块
      */
-    constructor(public readonly hitMod: HitModAny, config?: IConfig) {
+    constructor(
+        public readonly hitMod: HitModAny,
+        config?: IConfig,
+    ) {
         super();
 
         hitMod.dragNodes.add(this.group);
@@ -21,7 +23,11 @@ export default class Scroll extends Clan<IConfig, IEvent> {
         this.size.bindCallback(this.corrGroupSize.bind(this));
         this.group.size.bindCallback(this.corrGroupSize.bind(this));
 
-        this.hitEventState = new EventState(hitMod, "active", this.handleActive.bind(this)).wake();
+        this.hitEventState = new EventState(
+            hitMod,
+            "active",
+            this.handleActive.bind(this),
+        ).wake();
 
         config && this.setConfig(config);
     }
@@ -29,7 +35,7 @@ export default class Scroll extends Clan<IConfig, IEvent> {
     /**
      * 命中事件
      */
-    public readonly declare hitEventState: EventState<HitModEvent>;
+    declare public readonly hitEventState: EventState<HitModEvent>;
     /**
      * 滑动模块
      */
@@ -38,10 +44,10 @@ export default class Scroll extends Clan<IConfig, IEvent> {
     /**
      * 处理激活
      */
-    protected handleActive({ detail: { type, node, offset } }: CustomEvent<HitModNode>): void {
-        const {
-            slideMod
-        } = this;
+    protected handleActive({
+        detail: { type, node, offset },
+    }: CustomEvent<HitModNode>): void {
+        const { slideMod } = this;
 
         switch (type) {
             case "up":
@@ -66,44 +72,33 @@ export default class Scroll extends Clan<IConfig, IEvent> {
     }
     /**
      * 校正组大小
-     * @param param0 
+     * @param param0
      */
     protected corrGroupSize(): void {
         const {
-            size: {
-                width: sw,
-                height: sh
-            },
+            size: { width: sw, height: sh },
             group: {
-                size: {
-                    width,
-                    height
-                }
-            }
+                size: { width, height },
+            },
         } = this;
 
-        this.group.size.set(
-            Math.max(width, sw),
-            Math.max(height, sh),
-        );
+        this.group.size.set(Math.max(width, sw), Math.max(height, sh));
     }
 
     public setConfig(config: IConfig): void {
         super.setConfig(config);
 
-        const {
-            slide
-        } = config;
+        const { slide } = config;
 
         slide && this.slideMod.setConfig(slide);
     }
 
-    public destroy(depth?: boolean): void {
-        super.destroy();
+    public clearRely(): void {
+        this.hitMod.destroy();
+    }
 
-        if (depth) {
-            this.hitMod.destroy();
-        }
+    public destroy(depth?: boolean): void {
+        depth && this.clearRely();
 
         this.hitEventState.break();
 
@@ -112,10 +107,11 @@ export default class Scroll extends Clan<IConfig, IEvent> {
         Object.assign(this, {
             hitMod: void 0,
             slideMod: void 0,
-            hitEventState: void 0
+            hitEventState: void 0,
         });
-    }
 
+        super.destroy();
+    }
 }
 
 interface IConfig extends ClanConfig {
@@ -124,5 +120,3 @@ interface IConfig extends ClanConfig {
      */
     slide?: SlideModConfig;
 }
-
-interface IEvent extends ClanEvent { }

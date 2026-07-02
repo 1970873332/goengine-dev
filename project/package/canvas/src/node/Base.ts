@@ -2,7 +2,7 @@ import Vector2 from "@r/core/object/math/vector/Vector2";
 import BaseNode, { BaseNodeConfig, BaseNodeEvent } from "@r/core/object/Node";
 
 /**
- * 基础ctx节点
+ * 基础节点
  */
 export default abstract class BaseCTXNode<
     C extends IConfig,
@@ -20,22 +20,23 @@ export default abstract class BaseCTXNode<
     /**
      * 尺寸
      */
-    public readonly size = Vector2.zero().bindCallback(this.updatePath2D.bind(this));
+    public readonly size = Vector2.zero().bindCallback(
+        this.updatePath2D.bind(this),
+    );
 
     /**
      * 适配
-     * @param node 
-     * @returns 
+     * @param node
+     * @returns
      */
     public adapt(node: IAny): this {
-        node.bindParent(this);
-        this.children.set(node.uuid, node);
+        this.add(node);
         this.size.copy(node.size);
         return this;
     }
     /**
      * 更新路径
-     * @returns 
+     * @returns
      */
     public updatePath2D(): void {
         this.path = new Path2D();
@@ -43,7 +44,7 @@ export default abstract class BaseCTXNode<
         const {
             path,
             anchor: { x, y },
-            size: { width, height }
+            size: { width, height },
         } = this;
 
         path.rect(-x, -y, width, height);
@@ -52,10 +53,7 @@ export default abstract class BaseCTXNode<
     public setConfig(config: C, pure?: boolean): void {
         super.setConfig(config);
 
-        const {
-            size,
-            clip = this.clip,
-        } = config;
+        const { size, clip = this.clip } = config;
 
         Object.assign(this, {
             clip,
@@ -67,11 +65,7 @@ export default abstract class BaseCTXNode<
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            path,
-            clip,
-            size,
-        } = target;
+        const { path, clip, size } = target;
 
         Object.assign(this, {
             clip,
@@ -107,11 +101,13 @@ interface IConfig extends BaseNodeConfig, Partial<Pick<IAny, "clip">> {
     size?: Partial<VectorObject.Vector2Size>;
 }
 
-interface IEvent extends BaseNodeEvent { }
+interface IEvent extends BaseNodeEvent {}
 
-interface IRule extends Partial<Pick<IConfig, "position" | "scale" | "rotation">> { }
+interface IRule extends Partial<
+    Pick<IConfig, "position" | "scale" | "rotation">
+> {}
 
-interface IPath extends IRule, Partial<Pick<IConfig, "anchor">> { }
+interface IPath extends IRule, Partial<Pick<IConfig, "anchor">> {}
 
 type IAny = BaseCTXNode<any, any>;
 
@@ -120,6 +116,5 @@ export {
     IConfig as BaseCTXNodeConfig,
     IEvent as BaseCTXNodeEvent,
     IPath as BaseCTXNodePath,
-    IRule as BaseCTXNodeRule
+    IRule as BaseCTXNodeRule,
 };
-

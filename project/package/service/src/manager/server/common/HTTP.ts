@@ -8,7 +8,7 @@ export default abstract class HTTPServerManager extends BaseServerManager {
     /**
      * 应用
      */
-    protected declare  static app?: Server;
+    declare protected static app?: Server;
 
     /**
      * 获取

@@ -64,9 +64,9 @@ export default abstract class BaseMaterial<
     }
 }
 
-interface IEvent { }
+interface IEvent {}
 
-interface IConfig extends Partial<TOptions> { }
+interface IConfig extends Partial<TOptions> {}
 
 type TOptions = Pick<
     IAny,
@@ -84,6 +84,5 @@ type IAny = BaseMaterial<any, any>;
 export {
     IAny as BaseMaterialAny,
     IEvent as BaseMaterialEvent,
-    IConfig as MaterialConfig
+    IConfig as MaterialConfig,
 };
-

@@ -45,9 +45,7 @@ export default class ShaderState<
         if (this.complete) return this;
         // 创建着色器
         if ((this.shader ??= gl.createShader(this.type))) {
-            const {
-                shader
-            } = this;
+            const { shader } = this;
             // 上传着色器源代码
             if (!this.source) {
                 gl.shaderSource(shader, this.char);
@@ -62,7 +60,7 @@ export default class ShaderState<
                 );
             }
             // 异常处理
-            if (!(this.complete = (this.source && this.compile))) {
+            if (!(this.complete = this.source && this.compile)) {
                 console.error(gl.getShaderInfoLog(shader));
                 gl.deleteShader(shader);
                 delete this.shader;
@@ -74,7 +72,6 @@ export default class ShaderState<
 
 type IAny = ShaderState<any>;
 
-interface IEvent { }
+interface IEvent {}
 
 export { IAny as ShaderStateAny };
-

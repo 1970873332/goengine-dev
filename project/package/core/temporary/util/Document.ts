@@ -170,7 +170,7 @@ export abstract class DocumentUtils {
                     zIndex: 2,
                     target: this.canvasWrap,
                     callback: DocumentUtils.syncCanvasClientSize,
-                    style: { width: "100%", height: "100%" }
+                    style: { width: "100%", height: "100%" },
                 },
             )
         );
@@ -257,7 +257,7 @@ export abstract class DocumentUtils {
 /**
  * 创建元素配置
  */
-interface ICreateOptions { }
+interface ICreateOptions {}
 
 /**
  * 设置元素配置

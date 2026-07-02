@@ -23,17 +23,18 @@ export default class Value<T> extends CallBackComponent<
         protected options?: {
             /**
              * 获取值
-             * @param v 
-             * @returns 
+             * @param v
+             * @returns
              */
-            get?: (v: T) => T,
+            get?: (v: T) => T;
             /**
              * 设置值
-             * @param v 
-             * @returns 
+             * @param v
+             * @returns
              */
-            set?: (nv: T, ov: T) => T
-        }) {
+            set?: (nv: T, ov: T) => T;
+        },
+    ) {
         super();
     }
 
@@ -44,8 +45,7 @@ export default class Value<T> extends CallBackComponent<
         return this.options?.get ? this.options.get(this._value) : this._value;
     }
     public set value(v: T) {
-        const
-            ov = this._value,
+        const ov = this._value,
             nv = this.options?.set ? this.options.set(v, ov) : v;
         if (nv === ov) return;
         this.setter(nv);
@@ -66,7 +66,7 @@ export default class Value<T> extends CallBackComponent<
 
     /**
      * 设置值
-     * @param v 
+     * @param v
      */
     public setter(v: T): void {
         this._ancient = this._value;
@@ -74,14 +74,14 @@ export default class Value<T> extends CallBackComponent<
     }
     /**
      * 设置值
-     * @param v 
+     * @param v
      */
     public set(v: T): void {
         this.value = v;
     }
     /**
      * 直接设置值
-     * @param v 
+     * @param v
      */
     public liveset(v: T): void {
         this.setter(v);

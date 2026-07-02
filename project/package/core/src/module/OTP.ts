@@ -4,7 +4,7 @@ import { Secret, TOTP } from "otpauth";
  * OTP验证
  */
 export default class OTP {
-    constructor(protected code?: string) { }
+    constructor(protected code?: string) {}
 
     /**
      * 密钥

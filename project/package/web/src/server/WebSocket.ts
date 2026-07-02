@@ -3,9 +3,7 @@ import { EventTarget } from "@r/core/supplement/Event";
 /**
  * WebSocket服务器
  */
-export default class WebSocketServer<
-    E extends IEvent,
-> extends EventTarget<E> {
+export default class WebSocketServer<E extends IEvent> extends EventTarget<E> {
     constructor(protected url: string) {
         super();
     }

@@ -51,7 +51,10 @@ export abstract class DeviceUtils {
      * 微信环境
      */
     public static get weChat(): boolean {
-        return window.DeviceState?.wechat ?? !!navigator.userAgent.match(/MicroMessenger/i);
+        return (
+            window.DeviceState?.wechat ??
+            !!navigator.userAgent.match(/MicroMessenger/i)
+        );
     }
     /**
      * 横屏（分辨率）

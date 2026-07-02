@@ -26,7 +26,7 @@ export default class Quaternion extends Vector<TQuaternion, Quaternion> {
     }
     /**
      * 创建一个单位四元数
-     * @returns 
+     * @returns
      */
     public static identity(): Quaternion {
         return new Quaternion(0, 0, 0, 1);
@@ -43,19 +43,13 @@ export default class Quaternion extends Vector<TQuaternion, Quaternion> {
         this.reckSilendSetter(this.rw, w);
     }
 
-    public readonly rz = new Value<number>(
-        0,
-        {
-            set: (nv) => this.safety(nv)
-        }
-    ).bindCallback(this.trigger.bind(this));
+    public readonly rz = new Value<number>(0, {
+        set: (nv) => this.safety(nv),
+    }).bindCallback(this.trigger.bind(this));
 
-    public readonly rw = new Value<number>(
-        1,
-        {
-            set: (nv) => this.safety(nv)
-        }
-    ).bindCallback(this.trigger.bind(this));
+    public readonly rw = new Value<number>(1, {
+        set: (nv) => this.safety(nv),
+    }).bindCallback(this.trigger.bind(this));
 
     public get z(): number {
         return this.rz.value;
@@ -167,13 +161,8 @@ export default class Quaternion extends Vector<TQuaternion, Quaternion> {
      * @returns
      */
     public fromMatrix(m: Matrix4, silence?: boolean): this {
-        const
-            trace = m.trace(3),
-            {
-                x1, y1, z1,
-                x2, y2, z2,
-                x3, y3, z3
-            } = m;
+        const trace = m.trace(3),
+            { x1, y1, z1, x2, y2, z2, x3, y3, z3 } = m;
 
         if (trace > 0) {
             const s = 0.5 / Math.sqrt(trace + 1.0);
@@ -215,25 +204,19 @@ export default class Quaternion extends Vector<TQuaternion, Quaternion> {
     }
     /**
      * 乘法
-     * @param q 
-     * @returns 
+     * @param q
+     * @returns
      */
     public multiply(q: Quaternion): this {
-        const
-            {
-                x, y, z, w
-            } = this,
-            {
-                x: x1, y: y1, z: z1, w: w1
-            } = q;
+        const { x, y, z, w } = this,
+            { x: x1, y: y1, z: z1, w: w1 } = q;
 
         return this.set(
             w * x1 + x * w1 + y * z1 - z * y1,
             w * y1 - x * z1 + y * w1 + z * x1,
             w * z1 + x * y1 - y * x1 + z * w1,
-            w * w1 - x * x1 - y * y1 - z * z1
+            w * w1 - x * x1 - y * y1 - z * z1,
         );
-
     }
     /**
      * 判断是否相等
@@ -247,7 +230,7 @@ export default class Quaternion extends Vector<TQuaternion, Quaternion> {
     }
     /**
      * 单位四元数
-     * @returns 
+     * @returns
      */
     public identity(): this {
         return this.set(0, 0, 0, 1);

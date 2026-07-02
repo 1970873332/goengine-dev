@@ -1,4 +1,6 @@
-import SceneComponent, { SceneComponentEvent } from "@r/core/component/draw/Scene";
+import SceneComponent, {
+    SceneComponentEvent,
+} from "@r/core/component/draw/Scene";
 import {
     Camera,
     Clock,
@@ -16,7 +18,7 @@ export default abstract class BaseThreeMap<
     /**
      * 相机
      */
-    public declare readonly camera: Camera;
+    declare public readonly camera: Camera;
 
     /**
      * 渲染器
@@ -61,10 +63,10 @@ export default abstract class BaseThreeMap<
         }
     }
     public destroy(): void {
-        super.destroy();
-
         this.scene.clear();
         this.webglRenderer.dispose();
+
+        super.destroy();
     }
 
     /**
@@ -75,7 +77,6 @@ export default abstract class BaseThreeMap<
     }
 }
 
-interface IEvent extends SceneComponentEvent { }
+interface IEvent extends SceneComponentEvent {}
 
 export { IEvent as BaseThreeMapEvent };
-

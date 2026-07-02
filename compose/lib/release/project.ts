@@ -1,7 +1,6 @@
 import EngineConfig from "engine.config.json";
 import { existsSync, mkdirSync, readdirSync, rmSync } from "fs";
 import { version } from "package.json";
-import { join } from "path";
 import { copy } from "../utils/FS";
 import { normalPath } from "../utils/obtain/Dir";
 
@@ -11,9 +10,9 @@ process.on(
 );
 
 const {
-    app: { web, service },
-    release: { project },
-} = EngineConfig,
+        app: { web, service },
+        release: { project },
+    } = EngineConfig,
     outPath: string = `${project}_v${version}`,
     // 白名单：指定要拷贝的文件夹
     whitelist = new Set<string>(["package", web, service]),
@@ -35,10 +34,8 @@ for (const dir of dirs) {
     const targetPath: string = normalPath(outPath);
 
     await copy(sourcePath, targetPath, async (path: string) => {
-        if (
-            path.includes("node_modules")
-            || path.includes(".git")
-        ) throw void 0;
+        if (path.includes("node_modules") || path.includes(".git"))
+            throw void 0;
     });
 
     console.log(`✅ 已拷贝: ${dir}`);

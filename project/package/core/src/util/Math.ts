@@ -27,9 +27,14 @@ export abstract class MathUtils {
      * @param max 最大值
      * @param min 最小值 0
      * @param speed 速度 0.001
-     * @returns 
+     * @returns
      */
-    public static pulsingScale(timeStamp: number, max: number, min: number = 0, speed: number = 0.001): number {
-        return min + (max - min) * (1 + Math.sin(timeStamp * speed)) / 2;
+    public static pulsingScale(
+        timeStamp: number,
+        max: number,
+        min: number = 0,
+        speed: number = 0.001,
+    ): number {
+        return min + ((max - min) * (1 + Math.sin(timeStamp * speed))) / 2;
     }
 }

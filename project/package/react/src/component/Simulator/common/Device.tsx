@@ -1,8 +1,14 @@
 import ScreenRotationIcon from "@mui/icons-material/ScreenRotation";
 import { Box, Container, Stack, Typography } from "@mui/material";
 import { EventState } from "@r/core/supplement/Event";
-import ViewComponent, { ViewComponentProps, ViewComponentState } from "@r/react/component/View";
-import { DeviceStore, DeviceStoreState } from "@r/react/store/redux/preset/Device";
+import ViewComponent, {
+    ViewComponentProps,
+    ViewComponentState,
+} from "@r/react/component/View";
+import {
+    DeviceStore,
+    DeviceStoreState,
+} from "@r/react/store/redux/preset/Device";
 import { createRef, ReactNode, RefObject } from "react";
 
 /**
@@ -187,4 +193,3 @@ interface IProps extends ViewComponentProps {
 }
 
 export { IProps as DeviceSimulatorProps, IState as DeviceSimulatorState };
-

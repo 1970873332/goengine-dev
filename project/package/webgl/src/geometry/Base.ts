@@ -26,7 +26,7 @@ export default abstract class BaseGeometry<
      * 设置配置
      * @param config
      */
-    public setConfig(config: C): void { }
+    public setConfig(config: C): void {}
     /**
      * 重构位置属性
      * @param args
@@ -43,9 +43,9 @@ export default abstract class BaseGeometry<
     }
 }
 
-interface IEvent { }
+interface IEvent {}
 
-interface IConfig { }
+interface IConfig {}
 
 interface IAttribute {
     /**
@@ -68,6 +68,5 @@ export {
     IAny as BaseGeometryAny,
     IAttribute as BaseGeometryAttribute,
     IConfig as BaseGeometryConfig,
-    IEvent as BaseGeometryEvent
+    IEvent as BaseGeometryEvent,
 };
-

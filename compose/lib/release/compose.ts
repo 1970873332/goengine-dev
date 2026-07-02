@@ -1,7 +1,6 @@
 import EngineConfig from "engine.config.json";
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync } from "fs";
 import { version } from "package.json";
-import { join } from "path";
 import { copy } from "../utils/FS";
 import { normalPath } from "../utils/obtain/Dir";
 
@@ -23,7 +22,6 @@ const {
             .map((item) => item.trim().replace("**/", ""))
             .filter(Boolean),
         ".git",
-        ".vscode",
         "angular",
         "public",
         web,
@@ -39,8 +37,7 @@ existsSync(outPath) && rmSync(outPath, { recursive: true, force: true });
 
 /* 拷贝文件 */
 for (const dir of dirs) {
-    if (Array.from(exclude.values()).find((item) => dir.includes(item)))
-        continue;
+    if (exclude.has(dir)) continue;
 
     const sourcePath: string = normalPath(dir),
         targetPath: string = normalPath(outPath);

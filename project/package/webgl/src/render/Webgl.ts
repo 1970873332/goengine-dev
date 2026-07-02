@@ -17,11 +17,8 @@ import ShaderMaterial, { ShaderMaterialUniform } from "../material/node/Shader";
  * Webgl渲染器
  */
 export default class WebglRenderer {
-
     constructor(config: IConfig) {
-        const {
-            gl = this.gl
-        } = config;
+        const { gl = this.gl } = config;
 
         Object.assign(this, {
             gl,
@@ -40,31 +37,33 @@ export default class WebglRenderer {
     /**
      * webgl上下文
      */
-    protected declare gl: Canvas.WebGLContext;
+    declare protected gl: Canvas.WebGLContext;
     /**
      * 缓冲缓存
      */
-    protected declare bufferCache: BufferCache;
+    declare protected bufferCache: BufferCache;
     /**
      * 着色器缓存
      */
-    protected declare shaderCache: ShaderCache;
+    declare protected shaderCache: ShaderCache;
     /**
      * 纹理缓存
      */
-    protected declare textureCache: TextureCache;
+    declare protected textureCache: TextureCache;
     /**
      * 程序缓存
      */
-    protected declare programCache: ProgramCache;
+    declare protected programCache: ProgramCache;
     /**
      * 状态缓存
      */
-    protected declare stateCache: StateCache;
+    declare protected stateCache: StateCache;
     /**
      * 临时float32数组
      */
-    protected readonly interimFloat32Array = new Float32Array(Matrix4.identity.length);
+    protected readonly interimFloat32Array = new Float32Array(
+        Matrix4.identity.length,
+    );
 
     /**
      * 应用MVP矩阵
@@ -83,11 +82,7 @@ export default class WebglRenderer {
             state.uniform.location[key] ??
             this.gl.getUniformLocation(program, key);
         this.interimFloat32Array.set(matrix.m);
-        this.gl.uniformMatrix4fv(
-            u_matrix,
-            false,
-            this.interimFloat32Array
-        );
+        this.gl.uniformMatrix4fv(u_matrix, false, this.interimFloat32Array);
     }
     /**
      * 应用渲染模式
@@ -175,8 +170,8 @@ export default class WebglRenderer {
     ): void {
         Object.entries(uniforms).forEach(([name, attribute]) => {
             const location: WebGLUniformLocation | null =
-                state.uniform.location[name] ??
-                this.gl.getUniformLocation(program, name),
+                    state.uniform.location[name] ??
+                    this.gl.getUniformLocation(program, name),
                 { value, type } = attribute;
             if (!location || !value) return;
             // 设置uniform变量值
@@ -215,17 +210,12 @@ export default class WebglRenderer {
      * @returns
      */
     public renderNode(node: MeshAny, camera: CameraAny): void {
-        const {
-            material,
-            geometry,
-        } = node;
+        const { material, geometry } = node;
         if (!material || !geometry) return;
         const // 分配着色器
-            shader =
-                this.shaderCache.allocate(material),
+            shader = this.shaderCache.allocate(material),
             // 分配程序
-            program =
-                this.programCache.allocate(shader);
+            program = this.programCache.allocate(shader);
         if (!program) return console.warn("程序未准备就绪", node);
         // 分配状态
         const state = this.stateCache.allocate(program);
@@ -274,8 +264,8 @@ export default class WebglRenderer {
             );
         } else {
             const {
-                attribute: { position },
-            } = geometry,
+                    attribute: { position },
+                } = geometry,
                 { size, length } = position ?? { size: 0, length: 0 };
             this.gl.drawArrays(this.gl.TRIANGLES, 0, length / size);
         }
@@ -289,18 +279,19 @@ export default class WebglRenderer {
     }
     /**
      * 渲染场景
-     * @param scene 
-     * @param camera 
+     * @param scene
+     * @param camera
      */
     public renderScene(scene: Scene, camera: CameraAny): void {
-        ArrayUtils.traverse(scene.children, node => node instanceof Mesh && this.renderNode(node, camera));
+        ArrayUtils.traverse(
+            scene.children,
+            (node) => node instanceof Mesh && this.renderNode(node, camera),
+        );
     }
     /**
      * 销毁
      */
-    public destroy(): void {
-
-    }
+    public destroy(): void {}
 }
 
 interface IConfig {

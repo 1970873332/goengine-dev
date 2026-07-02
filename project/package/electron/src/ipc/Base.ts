@@ -7,7 +7,7 @@ export default abstract class BaseIPC {
     /**
      * 配置
      */
-    public declare config: Record<
+    declare public config: Record<
         string,
         (event: IpcMainInvokeEvent, ...args: any[]) => any
     >;

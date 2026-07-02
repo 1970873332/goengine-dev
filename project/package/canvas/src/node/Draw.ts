@@ -1,19 +1,35 @@
-import BaseCTXNode, { BaseCTXNodeConfig, BaseCTXNodeEvent, BaseCTXNodeRule } from "./Base";
+import BaseCTXNode, {
+    BaseCTXNodeConfig,
+    BaseCTXNodeEvent,
+    BaseCTXNodeRule,
+} from "./Base";
 
-export default abstract class DrawCTXNode<C extends IConfig, S extends IStyle, E extends IEvent> extends BaseCTXNode<C, E> {
+/**
+ * 绘制节点
+ */
+export default abstract class DrawCTXNode<
+    C extends IConfig,
+    S extends IStyle,
+    E extends BaseCTXNodeEvent,
+> extends BaseCTXNode<C, E> {
     /**
      * 样式
-    */
+     */
     public style: Partial<S> = {};
     /**
      * 绘制
      * @default true
      */
     public drawing: boolean = true;
+    /**
+     * 离屏
+     * @default false
+     */
+    public offscreen: boolean | string = false;
 
     /**
      * 应用样式
-     * @param ctx 
+     * @param ctx
      */
     public abstract applyStyle(ctx: Canvas.Context2D, style?: S): void;
     /**
@@ -27,52 +43,51 @@ export default abstract class DrawCTXNode<C extends IConfig, S extends IStyle, E
         const {
             style = this.style,
             drawing = this.drawing,
+            offscreen = this.offscreen,
         } = config;
 
         Object.assign(this, {
             style,
-            drawing
+            drawing,
+            offscreen,
         });
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            style,
-            drawing,
-        } = target;
+        const { style, drawing } = target;
 
         Object.assign(this, {
             style,
-            drawing
+            drawing,
         });
 
         return super.copy(target, silence);
     }
 
     public destroy(): void {
-        super.destroy();
-
         Object.assign(this, {
-            style: void 0
+            style: void 0,
         });
+
+        super.destroy();
     }
 }
 
-interface IConfig extends BaseCTXNodeConfig, Partial<Pick<IAny, "style" | "drawing">> { }
+interface IConfig
+    extends
+        BaseCTXNodeConfig,
+        Partial<Pick<IAny, "style" | "drawing" | "offscreen">> {}
 
-interface IEvent extends BaseCTXNodeEvent { }
+interface IStyle {}
 
-interface IStyle { }
-
-interface IRule extends BaseCTXNodeRule, Partial<Pick<IConfig, "style">> { }
+interface IRule
+    extends BaseCTXNodeRule, Partial<Pick<IConfig, "style" | "drawing">> {}
 
 type IAny = DrawCTXNode<any, any, any>;
 
 export {
     IAny as DrawCTXNodeAny,
     IConfig as DrawCTXNodeConfig,
-    IEvent as DrawCTXNodeEvent,
     IRule as DrawCTXNodeRule,
-    IStyle as DrawCTXNodeStyle
+    IStyle as DrawCTXNodeStyle,
 };
-

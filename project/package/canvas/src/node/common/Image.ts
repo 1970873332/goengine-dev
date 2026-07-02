@@ -1,13 +1,16 @@
 import { Vector4Array } from "@r/core/object/math/vector/Vector4";
-import OffscreenCanvasObject from "@r/web/object/OffscreenCanvas";
 import { ResourceUtils, SourceConfig } from "@r/web/util/Resource";
-import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeEvent, DrawCTXNodeRule } from "../Draw";
+import { BaseCTXNodeEvent } from "../Base";
+import DrawCTXNode, { DrawCTXNodeConfig, DrawCTXNodeRule } from "../Draw";
 
 /**
  * 图像节点
  */
-export default class Image extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent> {
-
+export default class Image extends DrawCTXNode<
+    IConfig,
+    IStyle,
+    BaseCTXNodeEvent
+> {
     constructor(config?: IConfig) {
         super();
 
@@ -18,180 +21,111 @@ export default class Image extends DrawCTXNode<IConfig, IStyle, DrawCTXNodeEvent
      * 资源
      */
     public source?: CanvasImageSource;
-    /**
-     * 离屏
-     */
-    public readonly offscreen = new OffscreenCanvasObject("2d");
-
-    /**
-     * 绘制离屏
-     */
-    public drawOffscreen(style?: IStyle): void {
-        const
-            {
-                size,
-                source,
-                offscreen
-            } = this;
-
-        if (
-            !source
-            || offscreen.complate
-            || !size.valid()
-            || !offscreen.valid()
-            || (source instanceof HTMLImageElement && !source.complete)
-            || source instanceof HTMLVideoElement
-        ) return;
-
-        const
-            {
-                size: {
-                    width,
-                    height
-                }
-            } = this,
-            ctx = offscreen.obtainCtx()!,
-            options = [0, 0, width, height] as const;
-
-        offscreen.applySize(size);
-
-        this.applyStyle(ctx, style);
-
-        ctx.clearRect(...options);
-        ctx.drawImage(source, ...options);
-
-        offscreen.complate = true;
-    }
 
     public setConfig(config: IConfig): void {
         super.setConfig(config, true);
 
-        const {
-            source
-        } = config;
+        const { source, loadCallback } = config;
 
         if (source) {
-            this.source = ResourceUtils.generateElement(source, ({ width, height }) => {
-                if (!source.mode) return;
+            this.source = ResourceUtils.generateElement(
+                source,
+                ({ width, height }) => {
+                    loadCallback?.({ width, height });
 
-                this.size.set(width, height, true);
-                this.updatePath2D();
-            });
+                    if (!source.mode) return;
+
+                    this.size.set(width, height, true);
+
+                    this.updatePath2D();
+                },
+            );
         }
 
         !source?.mode && this.updatePath2D();
     }
 
     public applyStyle(ctx: Canvas.Context2D, style?: IStyle | undefined): void {
-        const {
-            filter = ctx.filter
-        } = style ?? this.style;
+        const { filter } = style ?? this.style;
 
-        ctx.filter = filter;
+        if (filter && filter !== ctx.filter) {
+            ctx.filter = filter;
+        }
     }
 
     public draw(ctx: Canvas.Context2D, style?: IStyle): void {
         if (!this.source || !this.size.valid()) return;
 
-        const
-            {
-                size: {
-                    width,
-                    height
-                },
-                anchor,
+        this.applyStyle(ctx, style);
+
+        const {
+                size: { width, height },
+                anchor: { x, y },
                 source,
-                offscreen
             } = this,
-            transform: Vector4Array = [
-                anchor?.x ?? 0,
-                anchor?.y ?? 0,
-                width,
-                height
-            ],
-            {
-                offset
-            } = style ?? this.style;
-
-        let target: CanvasImageSource = source;
-
-        if (!(source instanceof HTMLVideoElement)) {
-            const {
-                canvas,
-                complate
-            } = offscreen;
-
-            target = canvas;
-
-            !complate && this.drawOffscreen(style);
-        }
-        else this.applyStyle(ctx, style);
+            options: Vector4Array = [-x, -y, width, height],
+            { offset } = style ?? this.style;
 
         if (offset) {
-            const {
-                x,
-                y,
-                width,
-                height
-            } = offset;
+            const { x, y, width, height } = offset;
 
-            ctx.drawImage(target, x, y, width, height, ...transform);
-        }
-        else ctx.drawImage(target, ...transform);
+            ctx.drawImage(source, x, y, width, height, ...options);
+        } else ctx.drawImage(source, ...options);
     }
 
     public copy(target: this, silence?: boolean): this {
-        const {
-            source,
-            offscreen
-        } = target;
+        const { source } = target;
 
         Object.assign(this, {
             source,
-            offscreen
         });
 
         return super.copy(target, silence);
     }
 
-    public destroy(depth?: boolean): void {
-        super.destroy();
+    public clearRely(): void {
+        const { source } = this;
 
-        if (depth) {
-            const {
-                source,
-            } = this;
-
-            if (source instanceof HTMLElement) {
-
-                if (source instanceof HTMLVideoElement) {
-                    source.pause();
-                }
-
-                source.remove();
+        if (source instanceof HTMLElement) {
+            if (source instanceof HTMLVideoElement) {
+                source.pause();
             }
-            else if (source instanceof ImageBitmap) {
-                source.close();
-            }
-            else if (source instanceof VideoFrame) {
-                source.close();
-            }
+
+            source.remove();
+        } else if (source instanceof ImageBitmap) {
+            source.close();
+        } else if (source instanceof VideoFrame) {
+            source.close();
+        } else if (source instanceof OffscreenCanvas) {
+            Object.assign(source, { width: 0, height: 0 });
         }
+    }
 
-        this.offscreen.destroy();
+    public destroy(depth?: boolean): void {
+        depth && this.clearRely();
 
         Object.assign(this, {
             source: void 0,
-            offscreen: void 0
         });
+
+        super.destroy();
     }
 }
 
-interface IConfig extends Variant.Omit<DrawCTXNodeConfig, "style">, Partial<Pick<Image, "style">> {
+interface IConfig
+    extends
+        Variant.Omit<DrawCTXNodeConfig, "style">,
+        Partial<Pick<Image, "style">> {
     /**
      * 资源
      */
     source?: SourceConfig;
+    /**
+     * 加载回调
+     * @param v
+     * @returns
+     */
+    loadCallback?: (v: VectorObject.Vector2Size) => void;
 }
 
 interface IStyle extends Partial<Pick<CanvasFilters, "filter">> {
@@ -201,7 +135,10 @@ interface IStyle extends Partial<Pick<CanvasFilters, "filter">> {
     offset?: VectorObject.Vector2 & VectorObject.Vector2Size;
 }
 
-interface IRule extends Variant.Omit<DrawCTXNodeRule, "style">, Partial<Pick<IConfig, "style">> { }
+interface IRule
+    extends
+        Variant.Omit<DrawCTXNodeRule, "style">,
+        Partial<Pick<IConfig, "style">> {}
 
 export { IConfig as ImageConfig, IRule as ImageRule, IStyle as ImageStyle };
 
