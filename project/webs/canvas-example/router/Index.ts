@@ -1,4 +1,4 @@
-import RouteConfig, { RouteObject } from "@r/vue/router/Config";
+import RouteConfig, { RouteObject } from "@goengine/vue/src/router/Config";
 import List from "./List";
 
 export default abstract class Route extends RouteConfig {

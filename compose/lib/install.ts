@@ -1,5 +1,5 @@
 import { execSync, ExecSyncOptionsWithStringEncoding } from "child_process";
-import EngineConfig from "engine.config.json";
+import EngineConfig from "@/engine.config.json";
 
 process.on(
     "uncaughtException",
@@ -20,15 +20,8 @@ try {
     });
 } catch (event: unknown) {
     try {
-        const {
-            electron: { mirror },
-        } = EngineConfig;
-
         console.log("⬇️ 安装 pnpm...");
-        execSync(
-            `npm install -g pnpm && pnpm config set ELECTRON_MIRROR ${mirror}`,
-            execConfig,
-        );
+        execSync("npm install -g pnpm", execConfig);
     } catch (event: unknown) {
         throw console.error("❌ 安装 pnpm 失败:", event);
     }
@@ -36,4 +29,5 @@ try {
 
 console.log("⬇️ 安装项目依赖...");
 process.env.NODE_USE_SYSTEM_CA = "1";
+process.env.ELECTRON_MIRROR = EngineConfig.electron.mirror;
 execSync("pnpm install --shamefully-hoist", execConfig);

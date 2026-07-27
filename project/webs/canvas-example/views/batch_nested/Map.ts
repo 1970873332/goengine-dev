@@ -1,17 +1,17 @@
-import CTXMap from "@r/canvas/map/CTX";
-import HitMod, { HitModNode } from "@r/canvas/mod/Hit";
-import Batch, { BatchAny } from "@r/canvas/node/advanced/Batch";
-import Scroll from "@r/canvas/node/component/Scroll";
-import Snapshot from "@r/canvas/node/mutation/Snapshot";
-import Rect, { RectRule } from "@r/canvas/node/shape/Rect";
-import { CheckUtils } from "@r/canvas/util/Check";
-import { TransformConfig, TransformUtils } from "@r/canvas/util/Transform";
-import Matrix4 from "@r/core/object/math/matrix/Matrix4";
-import Vector2 from "@r/core/object/math/vector/Vector2";
-import Vector3 from "@r/core/object/math/vector/Vector3";
-import { EventState } from "@r/core/supplement/Event";
-import { GridUtils } from "@r/core/util/Grid";
-import Interaction from "@r/web/control/Interaction";
+import CTXMap from "@goengine/canvas/src/map/CTX";
+import HitMod, { HitModNode } from "@goengine/canvas/src/mod/Hit";
+import Batch, { BatchAny } from "@goengine/canvas/src/node/advanced/Batch";
+import Scroll from "@goengine/canvas/src/node/component/Scroll";
+import Snapshot from "@goengine/canvas/src/node/mutation/Snapshot";
+import Rect, { RectRule } from "@goengine/canvas/src/node/shape/Rect";
+import { CheckUtils } from "@goengine/canvas/src/util/Check";
+import { TransformConfig, TransformUtils } from "@goengine/canvas/src/util/Transform";
+import Matrix4 from "@goengine/core/src/object/math/matrix/Matrix4";
+import Vector2 from "@goengine/core/src/object/math/vector/Vector2";
+import Vector3 from "@goengine/core/src/object/math/vector/Vector3";
+import { EventState } from "@goengine/core/src/supplement/Event";
+import { GridUtils } from "@goengine/core/src/util/Grid";
+import Interaction from "@goengine/web/src/control/Interaction";
 
 const // 单元尺寸
     UNIT_SIZE: number = 16,

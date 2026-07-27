@@ -1,11 +1,11 @@
-import CTXMap from "@r/canvas/map/CTX";
-import HitMod, { HitModNode } from "@r/canvas/mod/Hit";
-import Rect from "@r/canvas/node/shape/Rect";
-import Euler from "@r/core/object/math/transfrom/Euler";
-import Vector2 from "@r/core/object/math/vector/Vector2";
-import Vector3 from "@r/core/object/math/vector/Vector3";
-import { EventState } from "@r/core/supplement/Event";
-import Interaction from "@r/web/control/Interaction";
+import CTXMap from "@goengine/canvas/src/map/CTX";
+import HitMod, { HitModNode } from "@goengine/canvas/src/mod/Hit";
+import Rect from "@goengine/canvas/src/node/shape/Rect";
+import Euler from "@goengine/core/src/object/math/transfrom/Euler";
+import Vector2 from "@goengine/core/src/object/math/vector/Vector2";
+import Vector3 from "@goengine/core/src/object/math/vector/Vector3";
+import { EventState } from "@goengine/core/src/supplement/Event";
+import Interaction from "@goengine/web/src/control/Interaction";
 
 /**
  * 命中地图

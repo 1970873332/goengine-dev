@@ -1,9 +1,9 @@
-import CTXMap from "@r/canvas/map/CTX";
-import Image from "@r/canvas/node/common/Image";
-import Template from "@r/canvas/node/mutation/Template";
-import Arc from "@r/canvas/node/shape/Arc";
-import Rect from "@r/canvas/node/shape/Rect";
-import { ArrayUtils } from "@r/core/util/Array";
+import CTXMap from "@goengine/canvas/src/map/CTX";
+import Image from "@goengine/canvas/src/node/common/Image";
+import Template from "@goengine/canvas/src/node/mutation/Template";
+import Arc from "@goengine/canvas/src/node/shape/Arc";
+import Rect from "@goengine/canvas/src/node/shape/Rect";
+import { ArrayUtils } from "@goengine/core/src/util/Array";
 
 Template.register("arc", Arc);
 Template.register("rect", Rect);

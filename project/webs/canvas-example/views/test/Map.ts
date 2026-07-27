@@ -1,5 +1,5 @@
-import CTXMap from "@r/canvas/map/CTX";
-import Image from "@r/canvas/node/common/Image";
+import CTXMap from "@goengine/canvas/src/map/CTX";
+import Image from "@goengine/canvas/src/node/common/Image";
 
 /**
  * 测试地图

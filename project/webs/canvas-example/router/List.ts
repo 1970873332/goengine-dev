@@ -1,4 +1,4 @@
-import { RouteObject } from "@r/vue/router/Config";
+import { RouteObject } from "@goengine/vue/src/router/Config";
 
 /** 示例列表 - 用于侧边栏显示 */
 export default [

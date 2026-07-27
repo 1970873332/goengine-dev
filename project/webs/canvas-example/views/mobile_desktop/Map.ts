@@ -1,17 +1,17 @@
-import CTXMap from "@r/canvas/map/CTX";
-import HitMod, { HitModNode } from "@r/canvas/mod/Hit";
-import BaseCTXNode, { BaseCTXNodeAny } from "@r/canvas/node/Base";
-import Image from "@r/canvas/node/common/Image";
-import Text from "@r/canvas/node/common/Text";
-import Scroll from "@r/canvas/node/component/Scroll";
-import Entrust, { EntrustAny } from "@r/canvas/node/advanced/Entrust";
-import Group from "@r/canvas/node/wrap/Group";
-import Value from "@r/core/object/attribute/Value";
-import Vector2 from "@r/core/object/math/vector/Vector2";
-import Vector3 from "@r/core/object/math/vector/Vector3";
-import { EventState } from "@r/core/supplement/Event";
-import { ArrayUtils } from "@r/core/util/Array";
-import Interaction from "@r/web/control/Interaction";
+import CTXMap from "@goengine/canvas/src/map/CTX";
+import HitMod, { HitModNode } from "@goengine/canvas/src/mod/Hit";
+import BaseCTXNode, { BaseCTXNodeAny } from "@goengine/canvas/src/node/Base";
+import Image from "@goengine/canvas/src/node/common/Image";
+import Text from "@goengine/canvas/src/node/common/Text";
+import Scroll from "@goengine/canvas/src/node/component/Scroll";
+import Entrust, { EntrustAny } from "@goengine/canvas/src/node/advanced/Entrust";
+import Group from "@goengine/canvas/src/node/wrap/Group";
+import Value from "@goengine/core/src/object/attribute/Value";
+import Vector2 from "@goengine/core/src/object/math/vector/Vector2";
+import Vector3 from "@goengine/core/src/object/math/vector/Vector3";
+import { EventState } from "@goengine/core/src/supplement/Event";
+import { ArrayUtils } from "@goengine/core/src/util/Array";
+import Interaction from "@goengine/web/src/control/Interaction";
 import { Components } from "./type/Component";
 
 export default class MobileDesktopMap extends CTXMap {

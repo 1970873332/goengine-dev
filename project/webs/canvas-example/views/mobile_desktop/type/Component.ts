@@ -1,4 +1,4 @@
-import { SizeMode } from "@r/web/util/Resource";
+import { SizeMode } from "@goengine/web/src/util/Resource";
 
 export namespace Components {
     export type Item = {
